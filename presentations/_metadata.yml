@@ -1,0 +1,7 @@
+# Options shared by every page in presentations/
+
+title-block-banner: false
+
+# The title block's date is the day the talk was given
+language:
+  title-block-published: "Presented"

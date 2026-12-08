@@ -28,10 +28,10 @@ R dependencies are managed with `renv` (`.Rprofile` sources `renv/activate.R` au
 - `_quarto.yml` — site config: navbar, `litera` theme, and site-wide `webr` + `shinylive` filters (extensions vendored in `_extensions/`).
 - `blog.qmd` / `presentations.qmd` — listing pages that auto-index every `posts/*/index.qmd` and `presentations/*/index.qmd`. Adding a new folder with an `index.qmd` (front matter: `title`, `date`, `categories`, optionally `image`) is all that's needed to publish a new entry.
 - `posts/_metadata.yml` — defaults for all posts: `freeze: true`, author, CC BY license, citation, banner title blocks.
-- `presentations/*` — thin wrappers that embed externally hosted slide decks via `knitr::include_url()`; not frozen, so they execute in CI.
+- `presentations/*` — one plain-Markdown page per talk (no R code) that embeds an externally hosted slide deck in a 16:9 `.pres-embed` iframe with an "Open slides" button. Front matter: `title`, `subtitle` (event and co-presenters), `date` (day presented), `description` (what it covers), `categories`, `image: thumbnail.jpg`. The thumbnail is a 1280×720 screenshot of the deck's title slide. `presentations/_metadata.yml` relabels the title-block date "Presented". `presentations.qmd` lists them as a two-column grid of cards.
 - `index.qmd` — about page (trestles template) whose stat boxes read `_publications/publications.csv`; not frozen.
 - `_publications-printable.qmd` — underscore-prefixed so it's excluded from the site; rendered manually to produce a standalone HTML/DOCX publication list grouped by year from `publications.bib`.
-- `styles.css` — site CSS; the `pub-*` classes style the publications and home pages.
+- `styles.css` — site CSS; the `pub-*` classes style the publications and home pages, and the presentations section styles the talk cards and slide embeds.
 
 ## Publications pipeline
 

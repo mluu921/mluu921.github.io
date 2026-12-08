@@ -1,20 +1,19 @@
 ---
-title: "Descriptive Statistics in R: Introduction to plotting in the tidyverse: ggplot2"
-date: '09/22/2022'
-warning: false
-message: false
-echo: false
-editor_options: 
-  chunk_output_type: console
+title: "Descriptive Statistics in R: Introduction to Plotting with ggplot2"
+subtitle: "BMS510 course lecture, with Marcio Diniz, PhD"
+date: 2022-09-22
+description: "The plots used to describe data (dot plots, histograms, box plots, bar plots) and how ggplot2's grammar of graphics builds each one, layer by layer."
+image: thumbnail.jpg
+image-alt: "Title slide of the talk"
 categories:
+  - R
+  - ggplot2
+  - Data visualization
+slides: https://mluu921.github.io/cshs-bms510-ggplot2-slides/
 ---
 
-Talk presented for the BMS510 course
+[Open slides in a new tab <i class="bi bi-box-arrow-up-right ms-1" aria-hidden="true"></i>](https://mluu921.github.io/cshs-bms510-ggplot2-slides/){.btn .btn-outline-primary target="_blank" rel="noopener"}
 
-```{r}
-#| column: page
-#| out-width: 100%
-
-knitr::include_url('https://mluu921.github.io/cshs-bms510-ggplot2-slides/#/descriptive-statistics-in-r', height = '800px')
-```
-
+::: {.pres-embed .column-page}
+<iframe src="https://mluu921.github.io/cshs-bms510-ggplot2-slides/" title="Slides: Descriptive Statistics in R: Introduction to Plotting with ggplot2" loading="lazy" allowfullscreen></iframe>
+:::

@@ -1,20 +1,18 @@
 ---
-title: "Data Manipulation: Introduction to the tidyverse: dplyr & tidyr"
-date: '09/07/2022'
-warning: false
-message: false
-echo: false
-editor_options: 
-  chunk_output_type: console
+title: "Data Manipulation: Introduction to the tidyverse with dplyr and tidyr"
+subtitle: "BMS510 course lecture, with Marcio Diniz, PhD"
+date: 2022-09-07
+description: "What tidy data is and how to reshape and summarize it in R: the core dplyr verbs (mutate, select, filter, summarise, arrange), pivoting with tidyr, getting help and debugging."
+image: thumbnail.jpg
+image-alt: "Title slide of the talk"
 categories:
+  - R
+  - tidyverse
+slides: https://mluu921.github.io/cshs-bms510-data-manipulation-slides/
 ---
 
-Talk presented for the BMS510 course
+[Open slides in a new tab <i class="bi bi-box-arrow-up-right ms-1" aria-hidden="true"></i>](https://mluu921.github.io/cshs-bms510-data-manipulation-slides/){.btn .btn-outline-primary target="_blank" rel="noopener"}
 
-```{r}
-#| column: page
-#| out-width: 100%
-
-knitr::include_url('https://mluu921.github.io/cshs-bms510-data-manipulation-slides/#/data-manipulation-in-r', height = '800px')
-```
-
+::: {.pres-embed .column-page}
+<iframe src="https://mluu921.github.io/cshs-bms510-data-manipulation-slides/" title="Slides: Data Manipulation: Introduction to the tidyverse with dplyr and tidyr" loading="lazy" allowfullscreen></iframe>
+:::

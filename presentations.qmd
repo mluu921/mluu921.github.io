@@ -1,12 +1,16 @@
 ---
 title: "Presentations"
+description: "Lectures and talks on R, data visualization, descriptive statistics and Git. Each one opens with the full slide deck."
 listing:
   contents: presentations
   sort: "date desc"
-  type: default
+  type: grid
+  grid-columns: 2
+  fields: [image, date, title, subtitle, description, categories]
+  max-description-length: 250
   categories: true
-  sort-ui: true
-  filter-ui: true
+  sort-ui: false
+  filter-ui: false
 page-layout: article
 title-block-banner: false
 ---

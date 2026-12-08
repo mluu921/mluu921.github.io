@@ -1,20 +1,18 @@
 ---
 title: "Descriptive Statistics"
-date: '06/22/2021'
-warning: false
-message: false
-echo: false
-editor_options: 
-  chunk_output_type: console
+subtitle: "MRM615 course lecture"
+date: 2021-06-22
+description: "Types of data and how to summarize them: measures of location and variability, summaries of categorical data, and graphical summaries such as histograms, dot plots, box plots and violin plots."
+image: thumbnail.jpg
+image-alt: "Title slide of the talk"
 categories:
+  - Descriptive statistics
+  - Data visualization
+slides: https://mluu921.github.io/biostats_mrm615_descriptive/
 ---
 
-Talk presented for the BMS510 course
+[Open slides in a new tab <i class="bi bi-box-arrow-up-right ms-1" aria-hidden="true"></i>](https://mluu921.github.io/biostats_mrm615_descriptive/){.btn .btn-outline-primary target="_blank" rel="noopener"}
 
-```{r}
-#| column: page
-#| out-width: 100%
-
-knitr::include_url('https://mluu921.github.io/biostats_mrm615_descriptive/', height = '800px')
-```
-
+::: {.pres-embed .column-page}
+<iframe src="https://mluu921.github.io/biostats_mrm615_descriptive/" title="Slides: Descriptive Statistics" loading="lazy" allowfullscreen></iframe>
+:::

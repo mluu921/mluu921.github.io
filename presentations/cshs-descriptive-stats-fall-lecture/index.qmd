@@ -1,20 +1,18 @@
 ---
 title: "Descriptive Statistics: The Importance of Visualization"
-date: '09/12/2023'
-warning: false
-message: false
-echo: false
-editor_options: 
-  chunk_output_type: console
+subtitle: "Cedars-Sinai Biostatistics Fall Lecture, with Marie Lauzon, MS"
+date: 2023-09-12
+description: "Why summary statistics alone can mislead (Anscombe's quartet, the Datasaurus Dozen), and a tour of plots for describing data, from histograms and box plots to violin plots and heatmaps."
+image: thumbnail.jpg
+image-alt: "Title slide of the talk"
 categories:
+  - Descriptive statistics
+  - Data visualization
+slides: https://mluu921.github.io/cshs-fall-lecture-descriptive-statistics/
 ---
 
-Talk presented at the annual CSHS Biostatistics Fall Lecture
+[Open slides in a new tab <i class="bi bi-box-arrow-up-right ms-1" aria-hidden="true"></i>](https://mluu921.github.io/cshs-fall-lecture-descriptive-statistics/){.btn .btn-outline-primary target="_blank" rel="noopener"}
 
-```{r}
-#| column: page
-#| out-width: 100%
-
-knitr::include_url('https://mluu921.github.io/cshs-fall-lecture-descriptive-statistics/#/descriptive-statistics', height = '800px')
-```
-
+::: {.pres-embed .column-page}
+<iframe src="https://mluu921.github.io/cshs-fall-lecture-descriptive-statistics/" title="Slides: Descriptive Statistics: The Importance of Visualization" loading="lazy" allowfullscreen></iframe>
+:::

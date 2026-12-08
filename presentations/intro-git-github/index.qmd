@@ -1,20 +1,18 @@
 ---
-title: "A Brief Introduction to Git and Github"
-date: '05/11/2023'
-warning: false
-message: false
-echo: false
-editor_options: 
-  chunk_output_type: console
+title: "A Brief Introduction to Git and GitHub"
+subtitle: "BSSR Journal Club"
+date: 2023-05-11
+description: "What Git and GitHub are, and the everyday workflow for version-controlling analysis code: commits, branches, merging, and publishing and cloning repositories."
+image: thumbnail.jpg
+image-alt: "Title slide of the talk"
 categories:
+  - Git
+  - Reproducibility
+slides: https://mluu921.github.io/git-github-slides/
 ---
 
-Talk presented for the BSSR Journal Club
+[Open slides in a new tab <i class="bi bi-box-arrow-up-right ms-1" aria-hidden="true"></i>](https://mluu921.github.io/git-github-slides/){.btn .btn-outline-primary target="_blank" rel="noopener"}
 
-```{r}
-#| column: page
-#| out-width: 100%
-
-knitr::include_url('https://mluu921.github.io/git-github-slides/', height = '800px')
-```
-
+::: {.pres-embed .column-page}
+<iframe src="https://mluu921.github.io/git-github-slides/" title="Slides: A Brief Introduction to Git and GitHub" loading="lazy" allowfullscreen></iframe>
+:::
