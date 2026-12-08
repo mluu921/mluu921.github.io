@@ -1,0 +1,81 @@
+# Render the site and publish it to the gh-pages branch, following
+# https://quarto.org/docs/publishing/github-pages.html#github-action
+#
+#   - push to master: render and publish what was committed
+#   - weekly schedule / manual run: first refresh publications from PubMed, iCite
+#     and OpenAlex (_publications/fetch.R) and commit any data changes, then
+#     render and publish
+#
+# Blog posts are frozen (posts/_metadata.yml, committed _freeze/), so only the
+# home, publications and presentation pages execute R code here.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: master
+  schedule:
+    - cron: "0 14 * * 1" # Mondays 14:00 UTC
+
+name: Quarto Publish
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      # Optional repository secret; raises PubMed's rate limit
+      NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.9.37
+
+      - name: Install R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: renv # the R version recorded in renv.lock
+          use-public-rspm: true
+
+      # System libraries for packages in renv.lock (sf, terra, units, igraph, ...).
+      # Only frozen posts use them, but renv restores the whole lockfile.
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgdal-dev libgeos-dev libproj-dev libudunits2-dev \
+            libglpk-dev libharfbuzz-dev libfribidi-dev libfreetype6-dev libpng-dev \
+            libtiff5-dev libjpeg-dev libfontconfig1-dev
+
+      - name: Install R Dependencies
+        uses: r-lib/actions/setup-renv@v2
+        with:
+          cache-version: 1
+
+      - name: Refresh publications
+        if: github.event_name != 'push'
+        run: Rscript _publications/fetch.R
+
+      - name: Commit refreshed publication data
+        if: github.event_name != 'push'
+        run: |
+          if git diff --quiet -- _publications/publications.csv publications.bib; then
+            echo "No new publications or citation changes."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add _publications/publications.csv publications.bib
+            git commit -m "Update publications from PubMed"
+            git pull --rebase
+            git push
+          fi
+
+      - name: Render and Publish
+        uses: quarto-dev/quarto-actions/publish@v2
+        with:
+          target: gh-pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
