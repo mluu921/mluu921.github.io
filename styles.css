@@ -1,0 +1,301 @@
+/* css styles */
+
+/* Publications page ------------------------------------------------------ */
+
+.pub-muted {
+  color: var(--bs-secondary-color);
+}
+
+.pub-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+}
+
+.pub-stat {
+  border: 1px solid var(--bs-border-color);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+}
+
+.pub-stat-value {
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.pub-stat-label {
+  color: var(--bs-secondary-color);
+  font-size: 0.875rem;
+}
+
+/* Publications per year: vertical columns */
+.pub-cols {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 11rem;
+  padding-top: 1.25rem;
+}
+
+.pub-col {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  min-width: 0;
+}
+
+.pub-col-bar {
+  width: 100%;
+  max-width: 2rem;
+  background: var(--bs-primary);
+  border-radius: 4px 4px 0 0;
+  min-height: 2px;
+}
+
+.pub-col:hover .pub-col-bar {
+  opacity: 0.8;
+}
+
+.pub-col-value,
+.pub-col-label {
+  font-size: 0.75rem;
+  color: var(--bs-secondary-color);
+  font-variant-numeric: tabular-nums;
+}
+
+.pub-col-label {
+  border-top: 1px solid var(--bs-border-color);
+  width: 100%;
+  text-align: center;
+  padding-top: 2px;
+}
+
+/* Research areas: horizontal bars that filter the table */
+.pub-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pub-bar-row {
+  display: grid;
+  grid-template-columns: minmax(8rem, 15rem) 1fr 2rem;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  font: inherit;
+  font-size: 0.875rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pub-bar-row:hover,
+.pub-bar-row:focus-visible {
+  background: var(--bs-tertiary-bg);
+}
+
+.pub-bar-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pub-bar-track {
+  height: 0.75rem;
+}
+
+.pub-bar {
+  display: block;
+  height: 100%;
+  background: var(--bs-primary);
+  border-radius: 0 4px 4px 0;
+}
+
+.pub-bar-value {
+  color: var(--bs-secondary-color);
+  font-variant-numeric: tabular-nums;
+}
+
+/* High-impact journals: journal | impact bar | impact value | my paper count */
+.pub-journal-row {
+  grid-template-columns: minmax(10rem, 22rem) 1fr 2.5rem 3rem;
+}
+
+.pub-journal-row .pub-bar-value {
+  text-align: right;
+}
+
+.pub-journal-head {
+  color: var(--bs-secondary-color);
+  font-size: 0.75rem;
+  cursor: default;
+}
+
+.pub-journal-head:hover {
+  background: none;
+}
+
+.pub-journal-head > :last-child {
+  text-align: right;
+}
+
+.pub-journal-metric {
+  grid-column: span 2;
+}
+
+/* Compact column-filter dropdowns so narrow columns (e.g. Year) still show their value */
+#pubs .form-select-sm {
+  padding-left: 0.4rem;
+  padding-right: 1.4rem;
+  background-position: right 0.3rem center;
+}
+
+.pub-active-filter {
+  margin-bottom: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 0.25rem;
+  background: var(--bs-tertiary-bg);
+  font-size: 0.875rem;
+}
+
+/* Publication entries (cards and table rows) */
+.pub-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.pub-card {
+  border-left: 3px solid var(--bs-primary);
+  padding: 0.25rem 0 0.25rem 1rem;
+}
+
+.pub-title {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pub-title:hover {
+  text-decoration: underline;
+}
+
+.pub-authors {
+  font-size: 0.875rem;
+  margin-top: 0.15rem;
+}
+
+.pub-meta {
+  font-size: 0.875rem;
+  color: var(--bs-secondary-color);
+}
+
+.pub-badge {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0 0.4rem;
+  border: 1px solid var(--bs-primary);
+  border-radius: 0.25rem;
+  color: var(--bs-primary);
+  font-size: 0.75rem;
+  font-style: normal;
+}
+
+.pub-chip {
+  display: inline-block;
+  margin: 0 0.25rem 0.25rem 0;
+  padding: 0 0.4rem;
+  border-radius: 0.25rem;
+  background: var(--bs-tertiary-bg);
+  font-size: 0.75rem;
+}
+
+.pub-details {
+  padding: 0.75rem 1.5rem 1rem;
+  font-size: 0.9rem;
+  background: var(--bs-tertiary-bg);
+}
+
+.pub-details h6 {
+  margin-top: 0.75rem;
+}
+
+.pub-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-top: 0.5rem;
+}
+
+/* Publications table: drop columns on narrow screens instead of scrolling sideways.
+   Column order: 1 expander, 2 year, 3 publication, 4 research area, 5 methods,
+   6 journal impact, 7 citations. Tags, impact and citations also appear in the
+   expanded row details. reactable sets an inline min-width, hence !important. */
+@media (max-width: 991.98px) {
+  #pubs .rt-thead,
+  #pubs .rt-tbody,
+  #pubs .rt-tr {
+    min-width: 0 !important;
+  }
+
+  #pubs .rt-tr > :nth-child(4),
+  #pubs .rt-tr > :nth-child(5) {
+    display: none;
+  }
+}
+
+@media (max-width: 575.98px) {
+  #pubs .rt-tr > :nth-child(2),
+  #pubs .rt-tr > :nth-child(6),
+  #pubs .rt-tr > :nth-child(7) {
+    display: none;
+  }
+
+  /* Let the publication column shrink below its 280px desktop width and fill the row */
+  #pubs .rt-tr > :nth-child(3) {
+    flex: 1 1 0 !important;
+    width: 0 !important;
+    min-width: 0 !important;
+  }
+
+  .pub-details {
+    padding: 0.75rem 1rem 1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .pub-bar-row {
+    grid-template-columns: 9rem 1fr 2rem;
+    padding-block: 4px;
+  }
+
+  /* Journal list on phones: drop the bars and give the names the room */
+  .pub-journal-row {
+    grid-template-columns: 1fr 3rem 3rem;
+  }
+
+  .pub-journal-row .pub-bar-track {
+    display: none;
+  }
+
+  .pub-journal-metric {
+    grid-column: auto;
+    text-align: right;
+  }
+
+  /* Wrap long names (journals, research areas) instead of truncating them */
+  .pub-bar-label {
+    white-space: normal;
+    line-height: 1.25;
+  }
+}
