@@ -66,9 +66,12 @@ jobs:
         with:
           version: 1.9.37
 
-      - name: Render publications page
+      # index.qmd shows publication counts from the same data, so re-render it too
+      - name: Render publications and home pages
         if: steps.changes.outputs.changed == 'true'
-        run: quarto render publications.qmd
+        run: |
+          quarto render publications.qmd
+          quarto render index.qmd
 
       - name: Commit and push
         if: steps.changes.outputs.changed == 'true'

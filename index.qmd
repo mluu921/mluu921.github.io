@@ -1,43 +1,103 @@
 ---
 title: "Michael Luu, MPH"
 image: profile.jpg
+echo: false
+warning: false
+message: false
 about:
   template: trestles
   image-shape: round
+  image-width: 14em
   links:
+    - icon: journal-text
+      text: Publications
+      href: publications.qmd
     - icon: linkedin
       text: LinkedIn
       href: https://www.linkedin.com/in/miluu/
     - icon: github
-      text: Github
+      text: GitHub
       href: https://github.com/mluu921
-
+listing:
+  id: recent-posts
+  contents: posts
+  sort: "date desc"
+  type: table
+  max-items: 3
+  fields: [date, title]
+  sort-ui: false
+  filter-ui: false
 ---
 
-# Education
+```{r}
+# Publication numbers come from the same data as publications.qmd, so they stay
+# current when the weekly GitHub Action refreshes it.
+pubs <- read.csv("_publications/publications.csv")
+config <- yaml::read_yaml("_publications/config.yml")
 
-### MPH in Biostatistics & Epidemiology, 2015
+citations <- sort(pubs$citations, decreasing = TRUE)
+n_pubs <- nrow(pubs)
+n_citations <- format(sum(citations, na.rm = TRUE), big.mark = ",")
+h_index <- sum(citations >= seq_along(citations), na.rm = TRUE)
+n_high_impact <- sum(pubs$journal_impact >= config$high_impact_threshold, na.rm = TRUE)
+```
 
-University of Southern California, Keck School of Medicine
+I'm a biostatistician at the Cedars-Sinai Samuel Oschin Comprehensive Cancer Center, where I've worked on cancer outcomes research since 2016. I've co-authored `r n_pubs` peer-reviewed publications, most often on prostate, head and neck, and liver cancer, using survival analysis, national registry data such as the National Cancer Database and SEER, propensity score methods and clinical prediction models.
 
-### BSc in Biological Sciences, 2009
+I work mostly in R, and I teach it too: I've given lectures on the tidyverse, ggplot2 and descriptive statistics, and an introduction to Git and GitHub. On the [blog](blog.qmd) I write about data analysis in R and Python, Quarto, and Advent of Code puzzles.
 
-University of California, Irvine
+```{r}
+# Same stat boxes as publications.qmd (styles in styles.css). Built with htmltools
+# rather than Markdown divs, which would wrap the text in serif <p> tags.
+stat <- function(value, label) {
+  htmltools::div(
+    class = "pub-stat",
+    htmltools::div(class = "pub-stat-value", value),
+    htmltools::div(class = "pub-stat-label", label)
+  )
+}
 
-# Experience
+htmltools::div(
+  class = "pub-stats",
+  stat(n_pubs, "Publications"),
+  stat(n_citations, "Citations"),
+  stat(h_index, "h-index"),
+  stat(n_high_impact, "In high-impact journals")
+)
+```
+
+[Browse my publications →](publications.qmd)
+
+## Recent posts
+
+::: {#recent-posts}
+:::
+
+[All posts →](blog.qmd)
+
+## Experience
 
 ### Research Biostatistician III
 
 | Cedars-Sinai Samuel Oschin Comprehensive Cancer Center
-| Nov 2016 -- Present
+| Nov 2016 – Present
 
 ### Research Biostatistician I
 
 | Children's Hospital Los Angeles, Anesthesia Critical Care Medicine
-| Mar 2016 -- Nov 2016
+| Mar 2016 – Nov 2016
 
 ### Quality Improvement Analyst
 
 | Children's Hospital Los Angeles, Neonatology
-| Jul 2015 -- Nov 2016
+| Jul 2015 – Nov 2016
 
+## Education
+
+### MPH in Biostatistics & Epidemiology, 2015
+
+| University of Southern California, Keck School of Medicine
+
+### BSc in Biological Sciences, 2009
+
+| University of California, Irvine

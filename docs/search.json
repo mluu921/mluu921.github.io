@@ -137,7 +137,7 @@
     "href": "index.html",
     "title": "Michael Luu, MPH",
     "section": "",
-    "text": "Education\n\nMPH in Biostatistics & Epidemiology, 2015\nUniversity of Southern California, Keck School of Medicine\n\n\nBSc in Biological Sciences, 2009\nUniversity of California, Irvine\n\n\n\nExperience\n\nResearch Biostatistician III\nCedars-Sinai Samuel Oschin Comprehensive Cancer Center\nNov 2016 – Present\n\n\nResearch Biostatistician I\nChildren’s Hospital Los Angeles, Anesthesia Critical Care Medicine\nMar 2016 – Nov 2016\n\n\nQuality Improvement Analyst\nChildren’s Hospital Los Angeles, Neonatology\nJul 2015 – Nov 2016"
+    "text": "I’m a biostatistician at the Cedars-Sinai Samuel Oschin Comprehensive Cancer Center, where I’ve worked on cancer outcomes research since 2016. I’ve co-authored 129 peer-reviewed publications, most often on prostate, head and neck, and liver cancer, using survival analysis, national registry data such as the National Cancer Database and SEER, propensity score methods and clinical prediction models.\nI work mostly in R, and I teach it too: I’ve given lectures on the tidyverse, ggplot2 and descriptive statistics, and an introduction to Git and GitHub. On the blog I write about data analysis in R and Python, Quarto, and Advent of Code puzzles.\n129\nPublications\n\n\n2,340\nCitations\n\n\n27\nh-index\n\n\n46\nIn high-impact journals\nBrowse my publications →"
   },
   {
     "objectID": "blog.html",
@@ -292,5 +292,26 @@
     "title": "Publications",
     "section": "High-impact journals",
     "text": "High-impact journals\n46 of my 129 papers appear in 22 journals with a 2-year mean citedness of 6 or more. This is an open-data measure calculated like a journal impact factor (see the note at the bottom of the page). Select a journal to see those papers.\n\n\n\n\nJournal\n\n2-year mean citedness\nImpact\n\nPapers\n\n\nNature Communications\n\n\n\n20.7\n1\n\n\nMMWR Morbidity and Mortality Weekly Report\n\n\n\n16.7\n1\n\n\nThe Lancet Oncology\n\n\n\n13.6\n1\n\n\nHepatology\n\n\n\n13.4\n3\n\n\nThe Lancet Diabetes & Endocrinology\n\n\n\n13.3\n1\n\n\nJournal of Medical Internet Research\n\n\n\n12.9\n2\n\n\nJAMA Network Open\n\n\n\n10.9\n3\n\n\nJournal of Translational Medicine\n\n\n\n10.7\n3\n\n\nJAMA Oncology\n\n\n\n10.5\n2\n\n\nLiver Cancer\n\n\n\n9.8\n2\n\n\nNPJ Breast Cancer\n\n\n\n9.6\n1\n\n\nJournal of the National Comprehensive Cancer Network\n\n\n\n8.3\n2\n\n\nJAMA Internal Medicine\n\n\n\n8.1\n1\n\n\nJournal of Nuclear Medicine\n\n\n\n7.8\n1\n\n\nClinical Gastroenterology and Hepatology\n\n\n\n7.2\n2\n\n\nClinical Cancer Research\n\n\n\n7.0\n1\n\n\nHepatology Communications\n\n\n\n6.4\n2\n\n\nProstate Cancer and Prostatic Diseases\n\n\n\n6.4\n6\n\n\nEuropean Urology Oncology\n\n\n\n6.3\n2\n\n\nJournal of the National Cancer Institute\n\n\n\n6.3\n5\n\n\nJAMA Surgery\n\n\n\n6.2\n2\n\n\nThyroid\n\n\n\n6.2\n2"
+  },
+  {
+    "objectID": "index.html#recent-posts",
+    "href": "index.html#recent-posts",
+    "title": "Michael Luu, MPH",
+    "section": "Recent posts",
+    "text": "Recent posts\n\n\n\n\n\nDate\n\n\nTitle\n\n\n\n\n\n\nDec 1, 2024\n\n\nAdvent of Code 2024, Day 1\n\n\n\n\nFeb 27, 2024\n\n\nR Environments\n\n\n\n\nFeb 15, 2024\n\n\nQuarto Dashboard\n\n\n\n\nNo matching items\n\nAll posts →"
+  },
+  {
+    "objectID": "index.html#experience",
+    "href": "index.html#experience",
+    "title": "Michael Luu, MPH",
+    "section": "Experience",
+    "text": "Experience\n\nResearch Biostatistician III\nCedars-Sinai Samuel Oschin Comprehensive Cancer Center\nNov 2016 – Present\n\n\nResearch Biostatistician I\nChildren’s Hospital Los Angeles, Anesthesia Critical Care Medicine\nMar 2016 – Nov 2016\n\n\nQuality Improvement Analyst\nChildren’s Hospital Los Angeles, Neonatology\nJul 2015 – Nov 2016"
+  },
+  {
+    "objectID": "index.html#education",
+    "href": "index.html#education",
+    "title": "Michael Luu, MPH",
+    "section": "Education",
+    "text": "Education\n\nMPH in Biostatistics & Epidemiology, 2015\nUniversity of Southern California, Keck School of Medicine\n\n\nBSc in Biological Sciences, 2009\nUniversity of California, Irvine"
   }
 ]
