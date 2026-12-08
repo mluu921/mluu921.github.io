@@ -72,9 +72,20 @@ make_date <- function(y, m = NA, d = NA) {
   as.Date(sprintf("%04d-%02d-%02d", y, m, d), optional = TRUE)
 }
 
+# PubMed journal titles carry subtitles and locations, e.g. "Clinical Cancer Research :
+# An Official Journal of the AACR", "Hepatology (Baltimore, Md.)", "The Lancet. Oncology"
+clean_journal <- function(x) {
+  x |>
+    str_remove("\\s*:.*$") |>
+    str_remove("\\s*\\([^)]*\\)$") |>
+    str_replace(regex("^(the lancet|mmwr)\\. ", ignore_case = TRUE), "\\1 ") |>
+    tools::toTitleCase()
+}
+
 classify <- function(types) {
   case_when(
     "Published Erratum" %in% types ~ "Erratum",
+    "Preprint" %in% types ~ "Preprint",
     any(types %in% c("Meta-Analysis", "Systematic Review")) ~ "Systematic review / meta-analysis",
     "Review" %in% types ~ "Review",
     any(str_detect(types, "Clinical Trial|Randomized Controlled Trial")) ~ "Clinical trial",
@@ -139,9 +150,9 @@ parse_article <- function(a) {
       position == n_authors ~ "Senior author",
       .default = "Co-author"
     ),
-    # Drop subtitles such as "Clinical Cancer Research : An Official Journal of the AACR"
-    journal = tools::toTitleCase(str_remove(txt(art, "./Journal/Title"), "\\s*:.*$")),
+    journal = clean_journal(txt(art, "./Journal/Title")),
     journal_abbr = txt(art, "./Journal/ISOAbbreviation"),
+    issn = coalesce(txt(cit, "./MedlineJournalInfo/ISSNLinking"), txt(art, "./Journal/ISSN")),
     volume = txt(art, "./Journal/JournalIssue/Volume"),
     issue = txt(art, "./Journal/JournalIssue/Issue"),
     pages = txt(art, "./Pagination/MedlinePgn"),
@@ -199,8 +210,51 @@ icite <- tryCatch(
 
 if (is.null(icite)) icite <- tibble(pmid = character(), citations = integer(), rcr = numeric())
 
+# Journal impact (OpenAlex) ---------------------------------------------------
+# OpenAlex's "2-year mean citedness" is calculated like a Journal Impact Factor
+# (citations this year to the journal's papers from the previous two years), but
+# from OpenAlex's open citation data, so values run lower than Clarivate's JIF.
+
+fetch_journal_impact <- function(issns) {
+  # OpenAlex accepts up to 100 OR'd values per filter
+  split(issns, ceiling(seq_along(issns) / 50)) |>
+    map(\(chunk) {
+      request("https://api.openalex.org/sources") |>
+        req_url_query(
+          filter = paste0("issn:", paste(chunk, collapse = "|")),
+          select = "issn,summary_stats",
+          `per-page` = 200
+        ) |>
+        req_retry(max_tries = 3) |>
+        req_perform() |>
+        resp_body_json() |>
+        pluck("results") |>
+        map(\(s) tibble(
+          issn = unlist(s$issn),
+          journal_impact = round(s$summary_stats$`2yr_mean_citedness` %||% NA_real_, 1)
+        )) |>
+        list_rbind()
+    }) |>
+    list_rbind() |>
+    distinct(issn, .keep_all = TRUE)
+}
+
+journal_impact <- tryCatch(
+  fetch_journal_impact(unique(na.omit(pubs$issn))),
+  error = function(e) {
+    message("OpenAlex lookup failed (", conditionMessage(e), "); keeping previous journal impact.")
+    if (is.null(previous) || !"journal_impact" %in% names(previous)) return(NULL)
+    previous |>
+      distinct(issn, journal_impact) |>
+      transmute(issn, journal_impact = as.numeric(journal_impact))
+  }
+)
+
+if (is.null(journal_impact)) journal_impact <- tibble(issn = character(), journal_impact = numeric())
+
 pubs <- pubs |>
   left_join(icite, by = "pmid") |>
+  left_join(journal_impact, by = "issn") |>
   arrange(desc(year), desc(date), title)
 
 # Write outputs ---------------------------------------------------------------

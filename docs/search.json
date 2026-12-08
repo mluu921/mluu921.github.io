@@ -4,7 +4,7 @@
     "href": "publications.html",
     "title": "Publications",
     "section": "",
-    "text": "My peer-reviewed work as a biostatistician, mostly in oncology outcomes research at Cedars-Sinai. The list is pulled from PubMed every week, so it stays current; citation counts come from NIH iCite. Last updated December 8, 2026.\nDownload BibTeX Download CSV View on PubMed\n129\nPublications\n\n\n2,340\nCitations\n\n\n27\nh-index\n\n\n70\nJournals"
+    "text": "My peer-reviewed work as a biostatistician, mostly in oncology outcomes research at Cedars-Sinai. The list is pulled from PubMed every week, so it stays current; citation counts come from NIH iCite. Last updated December 8, 2026.\nDownload BibTeX Download CSV View on PubMed\n129\nPublications\n\n\n2,340\nCitations\n\n\n27\nh-index\n\n\n70\nJournals\n\n\n46\nIn high-impact journals"
   },
   {
     "objectID": "presentations/mrm615-descriptive-stats/index.html",
@@ -284,6 +284,13 @@
     "href": "publications.html#all-publications",
     "title": "Publications",
     "section": "All publications",
-    "text": "All publications\nSearch titles, authors, journals and abstracts, or filter by year, research area or method. Select a row to see its abstract.\n\n\n\n\n\n\n\n\nCitation counts and the h-index come from NIH iCite, which only counts citations from PubMed-indexed articles, so they run lower than Google Scholar’s. The Relative Citation Ratio compares a paper’s citations with others in its field (1.0 is the NIH-funded average). Research areas are assigned from keywords in each paper’s title and MeSH terms."
+    "text": "All publications\nSearch titles, authors, journals and abstracts, or filter by year, research area, method or journal impact. Select a row to see its abstract.\n\nShowing papers in  Show all\n\n\n\n\n\n\n\n\n\nCitation counts and the h-index come from NIH iCite, which only counts citations from PubMed-indexed articles, so they run lower than Google Scholar’s. The Relative Citation Ratio compares a paper’s citations with others in its field (1.0 is the NIH-funded average). Journal impact is the journal’s 2-year mean citedness from OpenAlex: the average number of citations this year to papers it published in the previous two years. That is the same calculation as Clarivate’s Journal Impact Factor, but it uses OpenAlex’s open citation data, so the values run lower than official impact factors. Research areas and methods are assigned from keywords in each paper’s title, abstract and MeSH terms."
+  },
+  {
+    "objectID": "publications.html#high-impact-journals",
+    "href": "publications.html#high-impact-journals",
+    "title": "Publications",
+    "section": "High-impact journals",
+    "text": "High-impact journals\n46 of my 129 papers appear in 22 journals with a 2-year mean citedness of 6 or more. This is an open-data measure calculated like a journal impact factor (see the note at the bottom of the page). Select a journal to see those papers.\n\n\n\n\nJournal\n2-year mean citedness\nPapers\n\n\nNature Communications\n\n\n\n20.7\n1\n\n\nMMWR Morbidity and Mortality Weekly Report\n\n\n\n16.7\n1\n\n\nThe Lancet Oncology\n\n\n\n13.6\n1\n\n\nHepatology\n\n\n\n13.4\n3\n\n\nThe Lancet Diabetes & Endocrinology\n\n\n\n13.3\n1\n\n\nJournal of Medical Internet Research\n\n\n\n12.9\n2\n\n\nJAMA Network Open\n\n\n\n10.9\n3\n\n\nJournal of Translational Medicine\n\n\n\n10.7\n3\n\n\nJAMA Oncology\n\n\n\n10.5\n2\n\n\nLiver Cancer\n\n\n\n9.8\n2\n\n\nNPJ Breast Cancer\n\n\n\n9.6\n1\n\n\nJournal of the National Comprehensive Cancer Network\n\n\n\n8.3\n2\n\n\nJAMA Internal Medicine\n\n\n\n8.1\n1\n\n\nJournal of Nuclear Medicine\n\n\n\n7.8\n1\n\n\nClinical Gastroenterology and Hepatology\n\n\n\n7.2\n2\n\n\nClinical Cancer Research\n\n\n\n7.0\n1\n\n\nHepatology Communications\n\n\n\n6.4\n2\n\n\nProstate Cancer and Prostatic Diseases\n\n\n\n6.4\n6\n\n\nEuropean Urology Oncology\n\n\n\n6.3\n2\n\n\nJournal of the National Cancer Institute\n\n\n\n6.3\n5\n\n\nJAMA Surgery\n\n\n\n6.2\n2\n\n\nThyroid\n\n\n\n6.2\n2"
   }
 ]

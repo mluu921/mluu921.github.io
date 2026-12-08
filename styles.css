@@ -126,6 +126,41 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* High-impact journals: journal | impact bar | impact value | my paper count */
+.pub-journal-row {
+  grid-template-columns: minmax(10rem, 22rem) 1fr 2.5rem 3rem;
+}
+
+.pub-journal-row .pub-bar-value {
+  text-align: right;
+}
+
+.pub-journal-head {
+  color: var(--bs-secondary-color);
+  font-size: 0.75rem;
+  cursor: default;
+}
+
+.pub-journal-head:hover {
+  background: none;
+}
+
+.pub-journal-head > :last-child {
+  text-align: right;
+}
+
+.pub-journal-metric {
+  grid-column: span 2;
+}
+
+.pub-active-filter {
+  margin-bottom: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 0.25rem;
+  background: var(--bs-tertiary-bg);
+  font-size: 0.875rem;
+}
+
 /* Publication entries (cards and table rows) */
 .pub-cards {
   display: flex;
@@ -198,5 +233,9 @@
 @media (max-width: 576px) {
   .pub-bar-row {
     grid-template-columns: 9rem 1fr 2rem;
+  }
+
+  .pub-journal-row {
+    grid-template-columns: 9rem 1fr 2.5rem 3rem;
   }
 }

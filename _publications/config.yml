@@ -17,6 +17,10 @@ include_pmids:
 # PMIDs to drop even though the query returns them (e.g. a different Michael Luu)
 exclude_pmids: []
 
+# Journals at or above this OpenAlex 2-year mean citedness count as "high impact".
+# (An open analogue of the Journal Impact Factor; values run lower than Clarivate's JIF.)
+high_impact_threshold: 6
+
 # PMIDs to show under "Selected publications". Leave empty to show the most-cited papers instead.
 featured_pmids: []
 

@@ -29,10 +29,13 @@ pubs <- readr::read_csv(
   csv_path,
   col_types = readr::cols(
     year = "i", n_authors = "i", author_position = "i", citations = "i",
-    rcr = "d", date = "D", .default = "c"
+    rcr = "d", journal_impact = "d", date = "D", .default = "c"
   )
 ) |>
   mutate(citations = coalesce(citations, 0L))
+
+high_impact <- config$high_impact_threshold
+n_high_impact <- sum(pubs$journal_impact >= high_impact, na.rm = TRUE)
 
 # Tag each paper with every configured pattern its text matches ("; "-separated)
 tag_papers <- function(patterns, text, none) {
@@ -127,7 +130,8 @@ div(
   stat(nrow(pubs), "Publications"),
   stat(format(sum(pubs$citations), big.mark = ","), "Citations"),
   stat(h_index, "h-index"),
-  stat(n_distinct(pubs$journal), "Journals")
+  stat(n_distinct(pubs$journal), "Journals"),
+  stat(n_high_impact, "In high-impact journals")
 )
 ```
 
@@ -219,20 +223,57 @@ div(
 )
 ```
 
+```{r}
+journals_high <- pubs |>
+  filter(journal_impact >= high_impact) |>
+  count(journal, journal_impact, name = "papers") |>
+  arrange(desc(journal_impact))
+```
+
+## High-impact journals
+
+`r n_high_impact` of my `r nrow(pubs)` papers appear in `r nrow(journals_high)` journals with a 2-year mean citedness of `r high_impact` or more. This is an open-data measure calculated like a journal impact factor (see the note at the bottom of the page). Select a journal to see those papers.
+
+```{r}
+div(
+  class = "pub-bars",
+  div(
+    class = "pub-bar-row pub-journal-row pub-journal-head",
+    span("Journal"), span(class = "pub-journal-metric", "2-year mean citedness"), span("Papers")
+  ),
+  pmap(journals_high, \(journal, journal_impact, papers) {
+    tags$button(
+      type = "button",
+      class = "pub-bar-row pub-journal-row",
+      onclick = sprintf("filterPublications('journal', %s)", jsonlite::toJSON(journal, auto_unbox = TRUE)),
+      title = paste0("Show my ", papers, if (papers == 1) " paper" else " papers", " in ", journal),
+      span(class = "pub-bar-label", journal),
+      span(class = "pub-bar-track", span(class = "pub-bar", style = sprintf("width: %.1f%%", 100 * journal_impact / max(journals_high$journal_impact)))),
+      span(class = "pub-bar-value", format(journal_impact, nsmall = 1)),
+      span(class = "pub-bar-value", papers)
+    )
+  })
+)
+```
+
 ## All publications
 
-Search titles, authors, journals and abstracts, or filter by year, research area or method. Select a row to see its abstract.
+Search titles, authors, journals and abstracts, or filter by year, research area, method or journal impact. Select a row to see its abstract.
+
+<div id="pub-journal-filter" class="pub-active-filter" hidden>Showing papers in <strong></strong> <button type="button" class="btn btn-link btn-sm p-0 align-baseline" onclick="filterPublications('journal', undefined)">Show all</button></div>
 
 ```{r}
 #| column: page
 
 tbl <- pubs |>
   select(
-    year, title, areas, methods, citations, type,
+    year, title, areas, methods, journal_impact, citations, type,
     pmid, doi, pmcid, month, authors, author_position, n_authors, role, journal, topics, abstract, rcr
   )
 
+# Dropdown filter; name the options vector to show labels that differ from the values
 select_filter <- function(options) {
+  labels <- if (is.null(names(options))) options else names(options)
   function(values, name) {
     tags$select(
       id = paste0("pub-filter-", name),
@@ -240,12 +281,13 @@ select_filter <- function(options) {
       `aria-label` = paste("Filter by", name),
       onchange = sprintf("Reactable.setFilter('pubs', '%s', event.target.value || undefined)", name),
       tags$option(value = "", "All"),
-      map(options, \(o) tags$option(value = o, o))
+      map2(options, labels, \(o, l) tags$option(value = o, l))
     )
   }
 }
 
 exact_match <- JS("(rows, id, value) => rows.filter(r => String(r.values[id]) === value)")
+at_least <- JS("(rows, id, value) => rows.filter(r => r.values[id] >= Number(value))")
 contains_tag <- JS("(rows, id, value) => rows.filter(r => r.values[id].split('; ').includes(value))")
 tag_chips <- function(value) {
   if (value != "") map(str_split_1(value, "; "), \(tag) span(class = "pub-chip", tag))
@@ -299,10 +341,18 @@ reactable(
       filterMethod = contains_tag,
       cell = tag_chips
     ),
+    journal_impact = colDef(
+      header = tags$abbr(title = "Journal's 2-year mean citedness (OpenAlex)", "Journal impact"),
+      width = 120, align = "right", defaultSortOrder = "desc",
+      format = colFormat(digits = 1),
+      filterable = TRUE,
+      filterInput = select_filter(setNames(high_impact, paste0("High (", high_impact, "+)"))),
+      filterMethod = at_least
+    ),
     citations = colDef("Citations", width = 100, align = "right", defaultSortOrder = "desc"),
     type = hidden_searchable,
     authors = hidden_searchable,
-    journal = hidden_searchable,
+    journal = colDef(show = FALSE, searchable = TRUE, filterable = TRUE, filterMethod = exact_match),
     topics = hidden_searchable,
     abstract = hidden_searchable,
     pmid = hidden, doi = hidden, pmcid = hidden, month = hidden, author_position = hidden,
@@ -341,16 +391,23 @@ reactable(
 
 ```{=html}
 <script>
-// Used by the research-area and method bars: set a column filter, sync its dropdown, and scroll to the table
+// Used by the research-area, method and journal bars: set a column filter, sync its
+// dropdown (the hidden journal column shows a "Showing papers in ..." note instead),
+// and scroll to the table
 function filterPublications(column, value) {
   Reactable.setFilter('pubs', column, value);
   const select = document.getElementById('pub-filter-' + column);
-  if (select) select.value = value;
-  document.getElementById('pubs').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (select) select.value = value ?? '';
+  if (column === 'journal') {
+    const note = document.getElementById('pub-journal-filter');
+    note.hidden = !value;
+    note.querySelector('strong').textContent = value ?? '';
+  }
+  if (value) document.getElementById('pubs').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 </script>
 ```
 
 ::: {.pub-muted .small}
-Citation counts and the h-index come from NIH iCite, which only counts citations from PubMed-indexed articles, so they run lower than Google Scholar's. The Relative Citation Ratio compares a paper's citations with others in its field (1.0 is the NIH-funded average). Research areas are assigned from keywords in each paper's title and MeSH terms.
+Citation counts and the h-index come from NIH iCite, which only counts citations from PubMed-indexed articles, so they run lower than Google Scholar's. The Relative Citation Ratio compares a paper's citations with others in its field (1.0 is the NIH-funded average). Journal impact is the journal's 2-year mean citedness from [OpenAlex](https://openalex.org/): the average number of citations this year to papers it published in the previous two years. That is the same calculation as Clarivate's Journal Impact Factor, but it uses OpenAlex's open citation data, so the values run lower than official impact factors. Research areas and methods are assigned from keywords in each paper's title, abstract and MeSH terms.
 :::
