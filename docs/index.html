@@ -33,8 +33,6 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<script src="site_libs/quarto-listing/list.min.js"></script>
-<script src="site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -71,65 +69,7 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
-<script>
 
-  window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-recent-posts .list');
-    if (!listingTargetEl) {
-      // No listing discovered, do not attach.
-      return; 
-    }
-
-    const options = {
-      valueNames: ['listing-date','listing-title',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-title-sort'] }],
-      
-      searchColumns: ["listing-date","listing-title","listing-author"],
-    };
-
-    window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-recent-posts'] = new List('listing-recent-posts', options);
-
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  });
-
-  window.addEventListener('hashchange',() => {
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  })
-  </script>
-
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -238,51 +178,6 @@ window.Quarto = {
 </div>
 </div>
 <p><a href="./publications.html">Browse my publications →</a></p>
-<section id="recent-posts" class="level2">
-<h2 data-anchor-id="recent-posts">Recent posts</h2>
-<div id="listing-recent-posts" class="quarto-listing quarto-listing-container-table">
-<table class="quarto-listing-table table">
-<thead>
-<tr>
-<th>
-Date
-</th>
-<th>
-Title
-</th>
-</tr>
-</thead>
-<tbody class="list">
-<tr data-index="0" data-categories="YWR2ZW50JTIwb2YlMjBjb2Rl" data-listing-date-sort="1733040000000" data-listing-file-modified-sort="1796765265050" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="74" data-listing-title-sort="Advent of Code 2024, Day 1" data-listing-filename-sort="index.qmd">
-<td>
-<span class="listing-date">Dec 1, 2024</span>
-</td>
-<td>
-<a href="./posts/aoc-2024-d1/index.html" class="title listing-title">Advent of Code 2024, Day 1</a>
-</td>
-</tr>
-<tr data-index="1" data-categories="cHJvZ3JhbW1pbmc=" data-listing-date-sort="1709020800000" data-listing-file-modified-sort="1796765265089" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="1000" data-listing-title-sort="R Environments" data-listing-filename-sort="index.qmd">
-<td>
-<span class="listing-date">Feb 27, 2024</span>
-</td>
-<td>
-<a href="./posts/r-enviro/index.html" class="title listing-title">R Environments</a>
-</td>
-</tr>
-<tr data-index="2" data-categories="cXVhcnRvJTJDZGFzaGJvYXJk" data-listing-date-sort="1707984000000" data-listing-file-modified-sort="1796765265079" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="127" data-listing-title-sort="Quarto Dashboard" data-listing-filename-sort="index.qmd">
-<td>
-<span class="listing-date">Feb 15, 2024</span>
-</td>
-<td>
-<a href="./posts/quarto-dashboard/index.html" class="title listing-title">Quarto Dashboard</a>
-</td>
-</tr>
-</tbody>
-</table>
-<div class="listing-no-matching d-none">No matching items</div>
-</div>
-<p><a href="./blog.html">All posts →</a></p>
-</section>
 <section id="experience" class="level2">
 <h2 data-anchor-id="experience">Experience</h2>
 <section id="research-biostatistician-iii" class="level3">

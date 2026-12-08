@@ -18,15 +18,6 @@ about:
     - icon: github
       text: GitHub
       href: https://github.com/mluu921
-listing:
-  id: recent-posts
-  contents: posts
-  sort: "date desc"
-  type: table
-  max-items: 3
-  fields: [date, title]
-  sort-ui: false
-  filter-ui: false
 ---
 
 ```{r}
@@ -67,13 +58,6 @@ htmltools::div(
 ```
 
 [Browse my publications →](publications.qmd)
-
-## Recent posts
-
-::: {#recent-posts}
-:::
-
-[All posts →](blog.qmd)
 
 ## Experience
 

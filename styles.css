@@ -1,12 +1,5 @@
 /* css styles */
 
-/* Home page ---------------------------------------------------------------- */
-
-/* Keep "Feb 27, 2024" on one line in the recent-posts table on phones */
-#listing-recent-posts td:first-child {
-  white-space: nowrap;
-}
-
 /* Publications page ------------------------------------------------------ */
 
 .pub-muted {
