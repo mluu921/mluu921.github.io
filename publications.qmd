@@ -239,7 +239,13 @@ div(
   class = "pub-bars",
   div(
     class = "pub-bar-row pub-journal-row pub-journal-head",
-    span("Journal"), span(class = "pub-journal-metric", "2-year mean citedness"), span("Papers")
+    span("Journal"),
+    span(
+      class = "pub-journal-metric",
+      span(class = "d-none d-sm-inline", "2-year mean citedness"),
+      span(class = "d-sm-none", "Impact")
+    ),
+    span("Papers")
   ),
   pmap(journals_high, \(journal, journal_impact, papers) {
     tags$button(
@@ -310,16 +316,17 @@ reactable(
     borderColor = "var(--bs-border-color)",
     highlightColor = "var(--bs-tertiary-bg)",
     cellPadding = "10px 8px",
+    headerStyle = list(fontSize = "0.875rem"),
     searchInputStyle = list(width = "100%", marginBottom = "0.5rem")
   ),
   columns = list(
     year = colDef(
-      "Year", width = 100, filterable = TRUE,
+      "Year", width = 90, filterable = TRUE,
       filterInput = select_filter(sort(unique(tbl$year), decreasing = TRUE)),
       filterMethod = exact_match
     ),
     title = colDef(
-      "Publication", minWidth = 380,
+      "Publication", minWidth = 280,
       cell = function(value, index) {
         p <- tbl[index, ]
         div(
@@ -330,26 +337,26 @@ reactable(
       }
     ),
     areas = colDef(
-      "Research area", width = 190, filterable = TRUE,
+      "Research area", width = 165, filterable = TRUE,
       filterInput = select_filter(area_counts$tag),
       filterMethod = contains_tag,
       cell = tag_chips
     ),
     methods = colDef(
-      "Methods & data", width = 190, filterable = TRUE,
+      "Methods & data", width = 165, filterable = TRUE,
       filterInput = select_filter(method_counts$tag),
       filterMethod = contains_tag,
       cell = tag_chips
     ),
     journal_impact = colDef(
       header = tags$abbr(title = "Journal's 2-year mean citedness (OpenAlex)", "Journal impact"),
-      width = 120, align = "right", defaultSortOrder = "desc",
+      width = 90, align = "right", defaultSortOrder = "desc",
       format = colFormat(digits = 1),
       filterable = TRUE,
-      filterInput = select_filter(setNames(high_impact, paste0("High (", high_impact, "+)"))),
+      filterInput = select_filter(setNames(high_impact, paste0(high_impact, "+"))),
       filterMethod = at_least
     ),
-    citations = colDef("Citations", width = 100, align = "right", defaultSortOrder = "desc"),
+    citations = colDef("Citations", width = 90, align = "right", defaultSortOrder = "desc"),
     type = hidden_searchable,
     authors = hidden_searchable,
     journal = colDef(show = FALSE, searchable = TRUE, filterable = TRUE, filterMethod = exact_match),
@@ -374,6 +381,11 @@ reactable(
       },
       tags$h6(paste0("Authors (", p$n_authors, ")")),
       tags$p(format_authors(p$authors, p$author_position, max_shown = Inf)),
+      # Repeats the tag columns, which are hidden on narrow screens
+      tags$p(
+        tags$strong("Research areas: "), str_replace_all(p$areas, "; ", ", "),
+        if (p$methods != "") tagList(tags$br(), tags$strong("Methods & data: "), str_replace_all(p$methods, "; ", ", "))
+      ),
       div(
         class = "pub-links",
         a(href = doi_url(p$doi), "Journal article"),
@@ -381,7 +393,8 @@ reactable(
         if (!is.na(p$pmcid)) a(href = paste0("https://pmc.ncbi.nlm.nih.gov/articles/", p$pmcid, "/"), "Free full text (PMC)"),
         span(class = "pub-muted", paste0(
           citation_text(p$citations),
-          if (!is.na(p$rcr)) paste0(" · Relative Citation Ratio ", p$rcr) else ""
+          if (!is.na(p$rcr)) paste0(" · Relative Citation Ratio ", p$rcr) else "",
+          if (!is.na(p$journal_impact)) paste0(" · Journal impact ", format(p$journal_impact, nsmall = 1)) else ""
         ))
       )
     )

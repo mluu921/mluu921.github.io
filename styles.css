@@ -153,6 +153,13 @@
   grid-column: span 2;
 }
 
+/* Compact column-filter dropdowns so narrow columns (e.g. Year) still show their value */
+#pubs .form-select-sm {
+  padding-left: 0.4rem;
+  padding-right: 1.4rem;
+  background-position: right 0.3rem center;
+}
+
 .pub-active-filter {
   margin-bottom: 0.5rem;
   padding: 0.4rem 0.75rem;
@@ -230,12 +237,65 @@
   margin-top: 0.5rem;
 }
 
+/* Publications table: drop columns on narrow screens instead of scrolling sideways.
+   Column order: 1 expander, 2 year, 3 publication, 4 research area, 5 methods,
+   6 journal impact, 7 citations. Tags, impact and citations also appear in the
+   expanded row details. reactable sets an inline min-width, hence !important. */
+@media (max-width: 991.98px) {
+  #pubs .rt-thead,
+  #pubs .rt-tbody,
+  #pubs .rt-tr {
+    min-width: 0 !important;
+  }
+
+  #pubs .rt-tr > :nth-child(4),
+  #pubs .rt-tr > :nth-child(5) {
+    display: none;
+  }
+}
+
+@media (max-width: 575.98px) {
+  #pubs .rt-tr > :nth-child(2),
+  #pubs .rt-tr > :nth-child(6),
+  #pubs .rt-tr > :nth-child(7) {
+    display: none;
+  }
+
+  /* Let the publication column shrink below its 280px desktop width and fill the row */
+  #pubs .rt-tr > :nth-child(3) {
+    flex: 1 1 0 !important;
+    width: 0 !important;
+    min-width: 0 !important;
+  }
+
+  .pub-details {
+    padding: 0.75rem 1rem 1rem;
+  }
+}
+
 @media (max-width: 576px) {
   .pub-bar-row {
     grid-template-columns: 9rem 1fr 2rem;
+    padding-block: 4px;
   }
 
+  /* Journal list on phones: drop the bars and give the names the room */
   .pub-journal-row {
-    grid-template-columns: 9rem 1fr 2.5rem 3rem;
+    grid-template-columns: 1fr 3rem 3rem;
+  }
+
+  .pub-journal-row .pub-bar-track {
+    display: none;
+  }
+
+  .pub-journal-metric {
+    grid-column: auto;
+    text-align: right;
+  }
+
+  /* Wrap long names (journals, research areas) instead of truncating them */
+  .pub-bar-label {
+    white-space: normal;
+    line-height: 1.25;
   }
 }
