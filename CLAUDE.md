@@ -28,7 +28,7 @@ R dependencies are managed with `renv` (`.Rprofile` sources `renv/activate.R` au
 
 Fetching and rendering are separate steps:
 
-1. `Rscript _publications/fetch.R` queries PubMed E-utilities (search settings, include/exclude PMIDs, featured PMIDs and research-area regexes all live in `_publications/config.yml`) plus NIH iCite for citation counts, then writes `_publications/publications.csv` and `publications.bib`, only if their content changed.
+1. `Rscript _publications/fetch.R` queries PubMed E-utilities (search settings, include/exclude PMIDs, featured PMIDs and research-area and method regexes all live in `_publications/config.yml`) plus NIH iCite for citation counts, then writes `_publications/publications.csv` and `publications.bib`, only if their content changed.
 2. `publications.qmd` reads only the CSV (no network). It builds the stat tiles, the HTML bar charts, the "Most cited"/"Selected" cards and a `reactable` table with custom select filters (element id `pubs`). Research areas are computed at render time from `config.yml`, so editing areas needs only a re-render, not a re-fetch.
 
 `.github/workflows/update-publications.yml` runs step 1 weekly (and on manual dispatch). When the data changed, it renders `publications.qmd` and pushes the CSV, bib and `docs/` to `master`. It installs an explicit package list with `RENV_ACTIVATE_PROJECT=false` instead of restoring `renv.lock`, so a new package used by `fetch.R` or `publications.qmd` must also be added to that workflow's list. Because the bot commits to `master`, pull before rendering locally.

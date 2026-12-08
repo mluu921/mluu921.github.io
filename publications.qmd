@@ -34,13 +34,30 @@ pubs <- readr::read_csv(
 ) |>
   mutate(citations = coalesce(citations, 0L))
 
-# Research areas: every configured pattern that matches the title, MeSH topics or keywords
-area_text <- str_to_lower(paste(pubs$title, pubs$topics))
-area_hits <- map(config$research_areas, \(pattern) str_detect(area_text, pattern))
-pubs$areas <- map_chr(seq_len(nrow(pubs)), \(i) {
-  hits <- names(area_hits)[map_lgl(area_hits, \(h) h[[i]])]
-  if (length(hits) == 0) "Other" else paste(hits, collapse = "; ")
-})
+# Tag each paper with every configured pattern its text matches ("; "-separated)
+tag_papers <- function(patterns, text, none) {
+  hits <- map(patterns, \(pattern) str_detect(str_to_lower(text), pattern))
+  map_chr(seq_along(text), \(i) {
+    matched <- names(hits)[map_lgl(hits, \(h) h[[i]])]
+    if (length(matched) == 0) none else paste(matched, collapse = "; ")
+  })
+}
+
+tag_counts <- function(tags) {
+  tibble(tag = unlist(str_split(tags, "; "))) |>
+    filter(tag != "") |>
+    count(tag) |>
+    arrange(tag == "Other", desc(n))
+}
+
+pubs <- pubs |>
+  mutate(
+    areas = tag_papers(config$research_areas, paste(title, topics), none = "Other"),
+    methods = tag_papers(config$methods, paste(title, topics, abstract), none = "")
+  )
+
+area_counts <- tag_counts(pubs$areas)
+method_counts <- tag_counts(pubs$methods)
 
 h_index <- sum(sort(pubs$citations, decreasing = TRUE) >= seq_len(nrow(pubs)))
 last_updated <- format(file.mtime(csv_path), "%B %e, %Y") |> str_squish()
@@ -55,14 +72,16 @@ format_authors <- function(authors, position, max_shown = 8) {
   a <- str_split_1(authors, "; ")
   n <- length(a)
   shown <- if (n <= max_shown) seq_len(n) else sort(unique(na.omit(c(1:3, position, n))))
+  # .noWS stops htmltools from inserting spaces between the pieces (e.g. before commas)
+  piece <- function(x, ...) span(.noWS = c("outside", "inside"), ..., x)
   out <- list()
   prev <- 0
   for (k in shown) {
-    if (prev > 0) out <- c(out, list(if (k - prev > 1) ", …, " else ", "))
-    out <- c(out, list(if (!is.na(position) && k == position) tags$strong(a[k]) else a[k]))
+    if (prev > 0) out <- c(out, list(piece(if (k - prev > 1) ", …, " else ", ")))
+    out <- c(out, list(piece(if (!is.na(position) && k == position) tags$strong(a[k]) else a[k])))
     prev <- k
   }
-  if (n > max_shown) out <- c(out, list(" ", span(class = "pub-muted", paste0("(", n, " authors)"))))
+  if (n > max_shown) out <- c(out, list(piece(paste0(" (", n, " authors)"), class = "pub-muted")))
   tagList(out)
 }
 
@@ -71,6 +90,27 @@ role_badge <- function(role) {
 }
 
 citation_text <- function(n) if (n == 1) "1 citation" else paste(format(n, big.mark = ","), "citations")
+
+# " · Review" etc.; omitted for the default type
+type_text <- function(type) if (type != "Original research") paste0(" · ", type)
+
+# Horizontal bars; selecting one filters the table's `column` to that tag
+bar_chart <- function(counts, column) {
+  div(
+    class = "pub-bars",
+    pmap(counts, \(tag, n) {
+      tags$button(
+        type = "button",
+        class = "pub-bar-row",
+        onclick = sprintf("filterPublications('%s', %s)", column, jsonlite::toJSON(tag, auto_unbox = TRUE)),
+        title = paste0("Show the ", n, " papers tagged ", tag),
+        span(class = "pub-bar-label", tag),
+        span(class = "pub-bar-track", span(class = "pub-bar", style = sprintf("width: %.1f%%", 100 * n / max(counts$n)))),
+        span(class = "pub-bar-value", n)
+      )
+    })
+  )
+}
 ```
 
 My peer-reviewed work as a biostatistician, mostly in oncology outcomes research at Cedars-Sinai. The list is pulled from [PubMed](`r pubmed_search`) every week, so it stays current; citation counts come from [NIH iCite](https://icite.od.nih.gov/). Last updated `r last_updated`.
@@ -101,6 +141,10 @@ by_year <- tibble(year = seq(min(pubs$year), max(pubs$year))) |>
   left_join(count(pubs, year), by = "year") |>
   mutate(n = coalesce(n, 0L))
 
+current_year <- as.integer(format(Sys.Date(), "%Y"))
+year_to_date <- max(by_year$year) == current_year
+
+tagList(
 div(
   class = "pub-cols",
   role = "img",
@@ -108,40 +152,38 @@ div(
   pmap(by_year, \(year, n) {
     div(
       class = "pub-col",
-      title = paste0(year, ": ", n, if (n == 1) " publication" else " publications"),
+      title = paste0(
+        year, if (year == current_year) " (to date)", ": ",
+        n, if (n == 1) " publication" else " publications"
+      ),
       div(class = "pub-col-value", n),
       div(class = "pub-col-bar", style = sprintf("height: %.1f%%", 100 * n / max(by_year$n))),
       div(class = "pub-col-label", paste0("'", substr(year, 3, 4)))
     )
   })
+),
+if (year_to_date) p(class = "pub-muted small mt-2", paste0(current_year, " is year to date."))
 )
 ```
 :::
 
 ::: {.g-col-12 .g-col-md-7}
+::: {.panel-tabset}
+
 #### Research areas
 
 ```{r}
-by_area <- tibble(area = unlist(str_split(pubs$areas, "; "))) |>
-  count(area) |>
-  arrange(area == "Other", desc(n))
-
-div(
-  class = "pub-bars",
-  pmap(by_area, \(area, n) {
-    tags$button(
-      type = "button",
-      class = "pub-bar-row",
-      onclick = sprintf("filterPublications('areas', %s)", jsonlite::toJSON(area, auto_unbox = TRUE)),
-      title = paste0("Show the ", n, " ", area, " papers"),
-      span(class = "pub-bar-label", area),
-      span(class = "pub-bar-track", span(class = "pub-bar", style = sprintf("width: %.1f%%", 100 * n / max(by_area$n)))),
-      span(class = "pub-bar-value", n)
-    )
-  })
-)
+bar_chart(area_counts, "areas")
 ```
-<p class="pub-muted small">Select an area to filter the list below. A paper can count toward more than one area.</p>
+
+#### Methods & data
+
+```{r}
+bar_chart(method_counts, "methods")
+```
+
+:::
+<p class="pub-muted small">Select a bar to filter the list below. A paper can have more than one tag.</p>
 :::
 
 :::
@@ -161,7 +203,7 @@ selected_heading <- if (length(featured) > 0) "Selected publications" else "Most
 ```{r}
 div(
   class = "pub-cards",
-  pmap(selected, \(title, doi, authors, author_position, journal, year, citations, role, ...) {
+  pmap(selected, \(title, doi, authors, author_position, journal, year, citations, role, type, ...) {
     div(
       class = "pub-card",
       a(class = "pub-title", href = doi_url(doi), title),
@@ -169,6 +211,7 @@ div(
       div(
         class = "pub-meta",
         tags$em(journal), paste0(" · ", year, " · ", citation_text(citations)),
+        type_text(type),
         role_badge(role)
       )
     )
@@ -178,14 +221,14 @@ div(
 
 ## All publications
 
-Search titles, authors, journals and abstracts (for example, a method such as "propensity score"), or filter by year, research area or article type. Select a row to see its abstract.
+Search titles, authors, journals and abstracts, or filter by year, research area or method. Select a row to see its abstract.
 
 ```{r}
 #| column: page
 
 tbl <- pubs |>
   select(
-    year, title, areas, type, citations,
+    year, title, areas, methods, citations, type,
     pmid, doi, pmcid, month, authors, author_position, n_authors, role, journal, topics, abstract, rcr
   )
 
@@ -203,7 +246,10 @@ select_filter <- function(options) {
 }
 
 exact_match <- JS("(rows, id, value) => rows.filter(r => String(r.values[id]) === value)")
-contains_area <- JS("(rows, id, value) => rows.filter(r => r.values[id].split('; ').includes(value))")
+contains_tag <- JS("(rows, id, value) => rows.filter(r => r.values[id].split('; ').includes(value))")
+tag_chips <- function(value) {
+  if (value != "") map(str_split_1(value, "; "), \(tag) span(class = "pub-chip", tag))
+}
 hidden_searchable <- colDef(show = FALSE, searchable = TRUE)
 hidden <- colDef(show = FALSE)
 
@@ -237,22 +283,24 @@ reactable(
         div(
           a(class = "pub-title", href = doi_url(p$doi), onclick = "event.stopPropagation()", value),
           div(class = "pub-authors", format_authors(p$authors, p$author_position)),
-          div(class = "pub-meta", tags$em(p$journal), paste0(" · ", p$year), role_badge(p$role))
+          div(class = "pub-meta", tags$em(p$journal), paste0(" · ", p$year), type_text(p$type), role_badge(p$role))
         )
       }
     ),
     areas = colDef(
       "Research area", width = 190, filterable = TRUE,
-      filterInput = select_filter(by_area$area),
-      filterMethod = contains_area,
-      cell = function(value) map(str_split_1(value, "; "), \(a) span(class = "pub-chip", a))
+      filterInput = select_filter(area_counts$tag),
+      filterMethod = contains_tag,
+      cell = tag_chips
     ),
-    type = colDef(
-      "Type", width = 160, filterable = TRUE,
-      filterInput = select_filter(sort(unique(tbl$type))),
-      filterMethod = exact_match
+    methods = colDef(
+      "Methods & data", width = 190, filterable = TRUE,
+      filterInput = select_filter(method_counts$tag),
+      filterMethod = contains_tag,
+      cell = tag_chips
     ),
     citations = colDef("Citations", width = 100, align = "right", defaultSortOrder = "desc"),
+    type = hidden_searchable,
     authors = hidden_searchable,
     journal = hidden_searchable,
     topics = hidden_searchable,
@@ -293,7 +341,7 @@ reactable(
 
 ```{=html}
 <script>
-// Used by the research-area bars: set a column filter, sync its dropdown, and scroll to the table
+// Used by the research-area and method bars: set a column filter, sync its dropdown, and scroll to the table
 function filterPublications(column, value) {
   Reactable.setFilter('pubs', column, value);
   const select = document.getElementById('pub-filter-' + column);

@@ -35,3 +35,17 @@ research_areas:
   Patient communication & decision-making: "decision-making|decision making|consultation|physician rating|online rating|communication|physician-patient"
   Clinical trials & toxicity: "toxicity index|adverse event|correspondence analysis|clinical trial"
   Neurology: "multiple sclerosis|neurolog"
+
+# Statistical methods and data sources, matched like research areas but against the
+# abstract as well. Papers matching none are left untagged.
+methods:
+  Survival analysis: "\\bcox\\b|hazard ratio|kaplan|competing risk|fine-gray|survival analys"
+  Propensity scores: "propensity"
+  Prediction & risk models: "nomogram|prediction model|predictive model|risk score|risk stratification|recursive partitioning|c-index|concordance index|external validation"
+  Machine learning & NLP: "machine learning|deep learning|neural network|natural language|chatgpt|large language|random forest|gradient boost|xgboost|lasso"
+  Clinical trial data: "randomi[sz]ed|clinical trial|\\brtog\\b|\\bnrg\\b|nsabp"
+  Qualitative methods: "qualitative|thematic|focus group"
+  Survey research: "survey|questionnaire"
+  National Cancer Database: "national cancer data|\\bncdb\\b"
+  SEER: "\\bseer\\b"
+  Medicare & claims: "medicare|claims"
