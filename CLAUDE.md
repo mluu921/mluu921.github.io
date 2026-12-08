@@ -21,7 +21,7 @@ R dependencies are managed with `renv` (`.Rprofile` sources `renv/activate.R` au
 
 - **Push to `master`:** restore `renv.lock`, `quarto render`, publish `_site/` to `gh-pages` (`quarto-dev/quarto-actions/publish`, `target: gh-pages`).
 - **Weekly schedule / manual run:** first run `_publications/fetch.R` and commit any changed `publications.csv`/`publications.bib` to `master`, then render and publish. Because the bot commits to `master`, pull before working locally.
-- `_publish.yml` (created by the one-time local `quarto publish gh-pages`) records the publish target.
+- The `gh-pages` branch holds only rendered output; never edit it by hand. GitHub Pages serves it (Settings → Pages → Deploy from branch `gh-pages`, `/ (root)`), and the workflow needs "Read and write" workflow permissions to push to it. There is no `_publish.yml`; the workflow names the `gh-pages` target directly.
 
 ## Architecture
 
