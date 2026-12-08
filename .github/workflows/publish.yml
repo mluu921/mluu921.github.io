@@ -18,6 +18,11 @@ on:
 
 name: Quarto Publish
 
+# Queue runs instead of overlapping, so two publishes never push gh-pages at once
+concurrency:
+  group: quarto-publish
+  cancel-in-progress: false
+
 jobs:
   build-deploy:
     runs-on: ubuntu-latest
