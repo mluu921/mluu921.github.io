@@ -4,7 +4,7 @@
     "href": "publications.html",
     "title": "Publications",
     "section": "",
-    "text": "Complete bib file can be downloaded here."
+    "text": "My peer-reviewed work as a biostatistician, mostly in oncology outcomes research at Cedars-Sinai. The list is pulled from PubMed every week, so it stays current; citation counts come from NIH iCite. Last updated December 8, 2026.\nDownload BibTeX Download CSV View on PubMed\n129\nPublications\n\n\n2,340\nCitations\n\n\n27\nh-index\n\n\n70\nJournals"
   },
   {
     "objectID": "presentations/mrm615-descriptive-stats/index.html",
@@ -271,5 +271,19 @@
     "title": "Presentations",
     "section": "",
     "text": "Order By\n       Default\n         \n          Title\n        \n         \n          Date - Oldest\n        \n         \n          Date - Newest\n        \n         \n          Author\n        \n     \n  \n    \n      \n      \n    \n\n\n\n\n\n\n\n\n\n\nDescriptive Statistics: The Importance of Visualization\n\n\n\n\n\n\n\n\n\n\n\nSep 12, 2023\n\n\n\n\n\n\n\n\n\n\n\n\nA Brief Introduction to Git and Github\n\n\n\n\n\n\n\n\n\n\n\nMay 11, 2023\n\n\n\n\n\n\n\n\n\n\n\n\nDescriptive Statistics in R: Introduction to plotting in the tidyverse: ggplot2\n\n\n\n\n\n\n\n\n\n\n\nSep 22, 2022\n\n\n\n\n\n\n\n\n\n\n\n\nData Manipulation: Introduction to the tidyverse: dplyr & tidyr\n\n\n\n\n\n\n\n\n\n\n\nSep 7, 2022\n\n\n\n\n\n\n\n\n\n\n\n\nDescriptive Statistics\n\n\n\n\n\n\n\n\n\n\n\nJun 22, 2021\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "publications.html#most-cited",
+    "href": "publications.html#most-cited",
+    "title": "Publications",
+    "section": "Most cited",
+    "text": "Most cited\n\n\n\n\nTreatment at high-volume facilities and academic centers is independently associated with improved survival in patients with locally advanced head and neck cancer\n\nJohn M David\n, \nAllen S Ho\n, \nMichael Luu\n, …, \nZachary S Zumsteg\n \n(10 authors)\n\n\nCancer\n · 2017 · 137 citations\n\n\n\nAssociation of Wearable Activity Monitors With Assessment of Daily Ambulation and Length of Stay Among Patients Undergoing Major Surgery\n\nTimothy J Daskivich\n, \nJustin Houman\n, \nMayra Lopez\n, \nMichael Luu\n, …, \nBrennan Spiegel\n \n(17 authors)\n\n\nJAMA Network Open\n · 2019 · 116 citations\n\n\n\nIncidence of multiple sclerosis misdiagnosis in referrals to two academic centers\n\nMarwa Kaisey\n, \nAndrew J Solomon\n, \nMichael Luu\n, \nBarbara S Giesser\n, \nNancy L Sicotte\n\n\nMultiple Sclerosis and Related Disorders\n · 2019 · 115 citations\n\n\n\nGlobal epidemiologic patterns of oropharyngeal cancer incidence trends\n\nZachary S Zumsteg\n, \nMichael Luu\n, \nPhilip S Rosenberg\n, …, \nMarc T Goodman\n \n(11 authors)\n\n\nJournal of the National Cancer Institute\n · 2023 · 107 citations\n\n\n\nBrachytherapy Training Survey of Radiation Oncology Residents\n\nSamuel R Marcrom\n, \nJenna M Kahn\n, \nLauren E Colbert\n, …, \nMichael Luu\n, \nMitchell Kamrava\n \n(9 authors)\n\n\nInternational Journal of Radiation Oncology, Biology, Physics\n · 2019 · 97 citations"
+  },
+  {
+    "objectID": "publications.html#all-publications",
+    "href": "publications.html#all-publications",
+    "title": "Publications",
+    "section": "All publications",
+    "text": "All publications\nSearch titles, authors, journals and abstracts (for example, a method such as “propensity score”), or filter by year, research area or article type. Select a row to see its abstract.\n\n\n\n\n\n\n\n\nCitation counts and the h-index come from NIH iCite, which only counts citations from PubMed-indexed articles, so they run lower than Google Scholar’s. The Relative Citation Ratio compares a paper’s citations with others in its field (1.0 is the NIH-funded average). Research areas are assigned from keywords in each paper’s title and MeSH terms."
   }
 ]

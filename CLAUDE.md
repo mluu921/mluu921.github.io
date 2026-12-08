@@ -22,8 +22,18 @@ R dependencies are managed with `renv` (`.Rprofile` sources `renv/activate.R` au
 - `blog.qmd` / `presentations.qmd` — listing pages that auto-index every `posts/*/index.qmd` and `presentations/*/index.qmd`. Adding a new folder with an `index.qmd` (front matter: `title`, `date`, `categories`, optionally `image`) is all that's needed to publish a new entry.
 - `posts/_metadata.yml` — defaults for all posts: `freeze: true`, author, CC BY license, citation, banner title blocks.
 - `presentations/*` — thin wrappers that embed externally hosted slide decks via `knitr::include_url()`.
-- `publications.qmd` — on render, if `publications.bib` is older than today it re-queries PubMed (`RefManageR::ReadPubMed`, query `(Michael Luu) AND (Cedars-Sinai[Affiliation])`) and overwrites `publications.bib`, then builds an interactive `gt` table. Rendering this page therefore needs network access and may modify `publications.bib`.
-- `_publications-printable.qmd` — underscore-prefixed so it's excluded from the site; rendered manually to produce a standalone HTML/DOCX publication list grouped by year.
+- `_publications-printable.qmd` — underscore-prefixed so it's excluded from the site; rendered manually to produce a standalone HTML/DOCX publication list grouped by year from `publications.bib`.
+
+## Publications pipeline
+
+Fetching and rendering are separate steps:
+
+1. `Rscript _publications/fetch.R` queries PubMed E-utilities (search settings, include/exclude PMIDs, featured PMIDs and research-area regexes all live in `_publications/config.yml`) plus NIH iCite for citation counts, then writes `_publications/publications.csv` and `publications.bib`, only if their content changed.
+2. `publications.qmd` reads only the CSV (no network). It builds the stat tiles, the HTML bar charts, the "Most cited"/"Selected" cards and a `reactable` table with custom select filters (element id `pubs`). Research areas are computed at render time from `config.yml`, so editing areas needs only a re-render, not a re-fetch.
+
+`.github/workflows/update-publications.yml` runs step 1 weekly (and on manual dispatch). When the data changed, it renders `publications.qmd` and pushes the CSV, bib and `docs/` to `master`. It installs an explicit package list with `RENV_ACTIVATE_PROJECT=false` instead of restoring `renv.lock`, so a new package used by `fetch.R` or `publications.qmd` must also be added to that workflow's list. Because the bot commits to `master`, pull before rendering locally.
+
+To run these locally with the system R library instead of renv, set `RENV_ACTIVATE_PROJECT=false` (and `QUARTO_R` if `Rscript` isn't on PATH).
 
 ## Freeze / build output
 

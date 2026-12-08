@@ -1,0 +1,37 @@
+# Settings for _publications/fetch.R (run weekly by .github/workflows/update-publications.yml)
+
+# PubMed search used to find publications
+query: "(Michael Luu) AND (Cedars-Sinai[Affiliation])"
+
+# Used to find my position in each author list (first author, senior author, co-author)
+author:
+  last: "Luu"
+  first_initial: "M"
+
+# PMIDs to add even though the query doesn't return them (e.g. work from before Cedars-Sinai)
+include_pmids:
+  - "29054492" # Cost analysis of a pediatric chronic pain clinic (J Pain, 2018; CHLA)
+  - "35429171" # Racial and ethnic disparities in HCC immunotherapy (Hepatology, 2022)
+  - "37384567" # COVID-19 disparities by income and vaccination (MMWR, 2023)
+
+# PMIDs to drop even though the query returns them (e.g. a different Michael Luu)
+exclude_pmids: []
+
+# PMIDs to show under "Selected publications". Leave empty to show the most-cited papers instead.
+featured_pmids: []
+
+# Research areas shown on the publications page. Each paper gets every area whose
+# pattern (a case-insensitive regex) matches its title, MeSH major topics or keywords;
+# papers matching none are labelled "Other".
+research_areas:
+  Head & neck cancer: "head and neck|oropharyn|oral cavity|oral cancer|salivary|laryn|nasopharyn|mouth neoplasm|sinonasal|hypopharyn|tongue"
+  Thyroid cancer: "thyroid"
+  Prostate cancer: "prostat"
+  Bladder & kidney cancer: "bladder|urothelial|renal cell|kidney"
+  Liver disease & transplant: "hepatocellular|liver|hepat|cholangio|masld"
+  Breast cancer: "breast"
+  Gynecologic cancer: "endometri|ovarian|cervical cancer"
+  Skin cancer: "merkel|melanoma|skin"
+  Patient communication & decision-making: "decision-making|decision making|consultation|physician rating|online rating|communication|physician-patient"
+  Clinical trials & toxicity: "toxicity index|adverse event|correspondence analysis|clinical trial"
+  Neurology: "multiple sclerosis|neurolog"

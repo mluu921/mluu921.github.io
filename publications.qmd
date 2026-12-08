@@ -1,90 +1,308 @@
 ---
 title: "Publications"
-date-modified: today
 echo: false
 warning: false
 message: false
 title-block-banner: false
 page-layout: article
-editor_options: 
+resources:
+  - publications.bib
+editor_options:
   chunk_output_type: console
 ---
 
 ```{r}
-library(tidyverse)
-library(RefManageR)
-library(gt)
+# Data comes from _publications/publications.csv, which _publications/fetch.R refreshes
+# from PubMed + NIH iCite (weekly via .github/workflows/update-publications.yml).
+# Rendering this page makes no network calls.
 
-# query pubmed for new publications
+library(dplyr)
+library(stringr)
+library(purrr)
+library(htmltools)
+library(reactable)
 
-q <- '(Michael Luu) AND (Cedars-Sinai[Affiliation])'
+config <- yaml::read_yaml("_publications/config.yml")
+csv_path <- "_publications/publications.csv"
 
-last_refreshed <- fs::file_info('publications.bib') |>
-  pull(modification_time) |>
-  date()
+pubs <- readr::read_csv(
+  csv_path,
+  col_types = readr::cols(
+    year = "i", n_authors = "i", author_position = "i", citations = "i",
+    rcr = "d", date = "D", .default = "c"
+  )
+) |>
+  mutate(citations = coalesce(citations, 0L))
 
-if (last_refreshed < Sys.Date()) {
-  data <- RefManageR::ReadPubMed(q, retmax = 999)
+# Research areas: every configured pattern that matches the title, MeSH topics or keywords
+area_text <- str_to_lower(paste(pubs$title, pubs$topics))
+area_hits <- map(config$research_areas, \(pattern) str_detect(area_text, pattern))
+pubs$areas <- map_chr(seq_len(nrow(pubs)), \(i) {
+  hits <- names(area_hits)[map_lgl(area_hits, \(h) h[[i]])]
+  if (length(hits) == 0) "Other" else paste(hits, collapse = "; ")
+})
 
-  RefManageR::WriteBib(data, file = 'publications.bib')
+h_index <- sum(sort(pubs$citations, decreasing = TRUE) >= seq_len(nrow(pubs)))
+last_updated <- format(file.mtime(csv_path), "%B %e, %Y") |> str_squish()
+pubmed_search <- paste0("https://pubmed.ncbi.nlm.nih.gov/?term=", URLencode(config$query, reserved = TRUE))
+repo_csv <- "https://github.com/mluu921/mluu921.github.io/blob/master/_publications/publications.csv"
+
+doi_url <- function(doi) paste0("https://doi.org/", doi)
+pubmed_url <- function(pmid) paste0("https://pubmed.ncbi.nlm.nih.gov/", pmid, "/")
+
+# Author list with my name in bold; long lists keep the first three, me, and the last author
+format_authors <- function(authors, position, max_shown = 8) {
+  a <- str_split_1(authors, "; ")
+  n <- length(a)
+  shown <- if (n <= max_shown) seq_len(n) else sort(unique(na.omit(c(1:3, position, n))))
+  out <- list()
+  prev <- 0
+  for (k in shown) {
+    if (prev > 0) out <- c(out, list(if (k - prev > 1) ", …, " else ", "))
+    out <- c(out, list(if (!is.na(position) && k == position) tags$strong(a[k]) else a[k]))
+    prev <- k
+  }
+  if (n > max_shown) out <- c(out, list(" ", span(class = "pub-muted", paste0("(", n, " authors)"))))
+  tagList(out)
 }
 
-# read in the bib file
+role_badge <- function(role) {
+  if (!is.na(role) && role %in% c("First author", "Senior author")) span(class = "pub-badge", role)
+}
 
-bib <- RefManageR::ReadBib('publications.bib')
-
-data <- bib |> as_tibble()
-
+citation_text <- function(n) if (n == 1) "1 citation" else paste(format(n, big.mark = ","), "citations")
 ```
 
-Complete bib file can be downloaded [here](https://github.com/mluu921/mluu921.github.io/blob/master/publications.bib).
+My peer-reviewed work as a biostatistician, mostly in oncology outcomes research at Cedars-Sinai. The list is pulled from [PubMed](`r pubmed_search`) every week, so it stays current; citation counts come from [NIH iCite](https://icite.od.nih.gov/). Last updated `r last_updated`.
+
+[Download BibTeX](publications.bib){.btn .btn-outline-primary .btn-sm} [Download CSV](`r repo_csv`){.btn .btn-outline-primary .btn-sm} [View on PubMed](`r pubmed_search`){.btn .btn-outline-primary .btn-sm}
 
 ```{r}
-#| column: screen-inset
-tbl <- data |>
-  select(title, author, year, month, journal, doi) |>
-  transmute(
-    date = mdy(paste0(month, '-', year)),
-    title,
-    author,
-    journal,
-    doi
-  ) |>
-  arrange(desc(date))
+stat <- function(value, label) {
+  div(class = "pub-stat", div(class = "pub-stat-value", value), div(class = "pub-stat-label", label))
+}
 
-tbl <- tbl |>
-  mutate(
-    author = str_replace_all(author, ' and ', ', '),
-    author = str_replace_all(author, 'Michael Luu', '**Michael Luu**'),
-    doi = glue::glue('https://doi.org/{doi}'),
-    title = glue::glue('<a href={doi}>{title}</a>')
-  ) |>
-  select(-doi)
-
-tbl |>
-  gt() |>
-  cols_label(
-    date = 'Date',
-    title = 'Title',
-    author = 'Authors',
-    journal = 'Journal'
-  ) |>
-  opt_interactive(
-    use_search = TRUE,
-    use_filters = TRUE,
-    use_resizers = TRUE,
-    use_highlight = TRUE,
-    use_compact_mode = TRUE,
-    use_text_wrapping = TRUE,
-    use_page_size_select = TRUE,
-    page_size_default = 10
-  ) |>
-  fmt_markdown(columns = author) |>
-  fmt_date(columns = date, date_style = 'yMMM') |>
-  fmt_url(columns = title) |>
-  cols_align(columns = title, align = 'left') |>
-  cols_width(
-    title ~ px(400),
-    date ~ px(100)
-  )
+div(
+  class = "pub-stats",
+  stat(nrow(pubs), "Publications"),
+  stat(format(sum(pubs$citations), big.mark = ","), "Citations"),
+  stat(h_index, "h-index"),
+  stat(n_distinct(pubs$journal), "Journals")
+)
 ```
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-5}
+#### Publications per year
+
+```{r}
+by_year <- tibble(year = seq(min(pubs$year), max(pubs$year))) |>
+  left_join(count(pubs, year), by = "year") |>
+  mutate(n = coalesce(n, 0L))
+
+div(
+  class = "pub-cols",
+  role = "img",
+  `aria-label` = paste0("Publications per year: ", paste(by_year$year, by_year$n, sep = " – ", collapse = ", ")),
+  pmap(by_year, \(year, n) {
+    div(
+      class = "pub-col",
+      title = paste0(year, ": ", n, if (n == 1) " publication" else " publications"),
+      div(class = "pub-col-value", n),
+      div(class = "pub-col-bar", style = sprintf("height: %.1f%%", 100 * n / max(by_year$n))),
+      div(class = "pub-col-label", paste0("'", substr(year, 3, 4)))
+    )
+  })
+)
+```
+:::
+
+::: {.g-col-12 .g-col-md-7}
+#### Research areas
+
+```{r}
+by_area <- tibble(area = unlist(str_split(pubs$areas, "; "))) |>
+  count(area) |>
+  arrange(area == "Other", desc(n))
+
+div(
+  class = "pub-bars",
+  pmap(by_area, \(area, n) {
+    tags$button(
+      type = "button",
+      class = "pub-bar-row",
+      onclick = sprintf("filterPublications('areas', %s)", jsonlite::toJSON(area, auto_unbox = TRUE)),
+      title = paste0("Show the ", n, " ", area, " papers"),
+      span(class = "pub-bar-label", area),
+      span(class = "pub-bar-track", span(class = "pub-bar", style = sprintf("width: %.1f%%", 100 * n / max(by_area$n)))),
+      span(class = "pub-bar-value", n)
+    )
+  })
+)
+```
+<p class="pub-muted small">Select an area to filter the list below. A paper can count toward more than one area.</p>
+:::
+
+:::
+
+```{r}
+featured <- as.character(unlist(config$featured_pmids))
+selected <- if (length(featured) > 0) {
+  pubs |> filter(pmid %in% featured) |> arrange(match(pmid, featured))
+} else {
+  pubs |> slice_max(citations, n = 5, with_ties = FALSE)
+}
+selected_heading <- if (length(featured) > 0) "Selected publications" else "Most cited"
+```
+
+## `r selected_heading`
+
+```{r}
+div(
+  class = "pub-cards",
+  pmap(selected, \(title, doi, authors, author_position, journal, year, citations, role, ...) {
+    div(
+      class = "pub-card",
+      a(class = "pub-title", href = doi_url(doi), title),
+      div(class = "pub-authors", format_authors(authors, author_position)),
+      div(
+        class = "pub-meta",
+        tags$em(journal), paste0(" · ", year, " · ", citation_text(citations)),
+        role_badge(role)
+      )
+    )
+  })
+)
+```
+
+## All publications
+
+Search titles, authors, journals and abstracts (for example, a method such as "propensity score"), or filter by year, research area or article type. Select a row to see its abstract.
+
+```{r}
+#| column: page
+
+tbl <- pubs |>
+  select(
+    year, title, areas, type, citations,
+    pmid, doi, pmcid, month, authors, author_position, n_authors, role, journal, topics, abstract, rcr
+  )
+
+select_filter <- function(options) {
+  function(values, name) {
+    tags$select(
+      id = paste0("pub-filter-", name),
+      class = "form-select form-select-sm",
+      `aria-label` = paste("Filter by", name),
+      onchange = sprintf("Reactable.setFilter('pubs', '%s', event.target.value || undefined)", name),
+      tags$option(value = "", "All"),
+      map(options, \(o) tags$option(value = o, o))
+    )
+  }
+}
+
+exact_match <- JS("(rows, id, value) => rows.filter(r => String(r.values[id]) === value)")
+contains_area <- JS("(rows, id, value) => rows.filter(r => r.values[id].split('; ').includes(value))")
+hidden_searchable <- colDef(show = FALSE, searchable = TRUE)
+hidden <- colDef(show = FALSE)
+
+reactable(
+  tbl,
+  elementId = "pubs",
+  searchable = TRUE,
+  highlight = TRUE,
+  defaultPageSize = 15,
+  showPageSizeOptions = TRUE,
+  pageSizeOptions = c(15, 30, 60, 150),
+  language = reactableLang(searchPlaceholder = "Search publications"),
+  onClick = "expand",
+  rowStyle = list(cursor = "pointer"),
+  theme = reactableTheme(
+    borderColor = "var(--bs-border-color)",
+    highlightColor = "var(--bs-tertiary-bg)",
+    cellPadding = "10px 8px",
+    searchInputStyle = list(width = "100%", marginBottom = "0.5rem")
+  ),
+  columns = list(
+    year = colDef(
+      "Year", width = 100, filterable = TRUE,
+      filterInput = select_filter(sort(unique(tbl$year), decreasing = TRUE)),
+      filterMethod = exact_match
+    ),
+    title = colDef(
+      "Publication", minWidth = 380,
+      cell = function(value, index) {
+        p <- tbl[index, ]
+        div(
+          a(class = "pub-title", href = doi_url(p$doi), onclick = "event.stopPropagation()", value),
+          div(class = "pub-authors", format_authors(p$authors, p$author_position)),
+          div(class = "pub-meta", tags$em(p$journal), paste0(" · ", p$year), role_badge(p$role))
+        )
+      }
+    ),
+    areas = colDef(
+      "Research area", width = 190, filterable = TRUE,
+      filterInput = select_filter(by_area$area),
+      filterMethod = contains_area,
+      cell = function(value) map(str_split_1(value, "; "), \(a) span(class = "pub-chip", a))
+    ),
+    type = colDef(
+      "Type", width = 160, filterable = TRUE,
+      filterInput = select_filter(sort(unique(tbl$type))),
+      filterMethod = exact_match
+    ),
+    citations = colDef("Citations", width = 100, align = "right", defaultSortOrder = "desc"),
+    authors = hidden_searchable,
+    journal = hidden_searchable,
+    topics = hidden_searchable,
+    abstract = hidden_searchable,
+    pmid = hidden, doi = hidden, pmcid = hidden, month = hidden, author_position = hidden,
+    n_authors = hidden, role = hidden, rcr = hidden
+  ),
+  details = function(index) {
+    p <- tbl[index, ]
+    paragraphs <- if (is.na(p$abstract)) list() else str_split_1(p$abstract, "\n")
+    div(
+      class = "pub-details",
+      if (length(paragraphs) > 0) {
+        tagList(
+          tags$h6("Abstract"),
+          map(paragraphs, \(para) {
+            label <- str_match(para, "^([A-Z][A-Z ,&/-]+): ")[, 2]
+            if (is.na(label)) tags$p(para) else tags$p(tags$strong(paste0(str_to_sentence(label), ": ")), str_remove(para, "^[^:]+: "))
+          })
+        )
+      },
+      tags$h6(paste0("Authors (", p$n_authors, ")")),
+      tags$p(format_authors(p$authors, p$author_position, max_shown = Inf)),
+      div(
+        class = "pub-links",
+        a(href = doi_url(p$doi), "Journal article"),
+        a(href = pubmed_url(p$pmid), paste0("PubMed ", p$pmid)),
+        if (!is.na(p$pmcid)) a(href = paste0("https://pmc.ncbi.nlm.nih.gov/articles/", p$pmcid, "/"), "Free full text (PMC)"),
+        span(class = "pub-muted", paste0(
+          citation_text(p$citations),
+          if (!is.na(p$rcr)) paste0(" · Relative Citation Ratio ", p$rcr) else ""
+        ))
+      )
+    )
+  }
+)
+```
+
+```{=html}
+<script>
+// Used by the research-area bars: set a column filter, sync its dropdown, and scroll to the table
+function filterPublications(column, value) {
+  Reactable.setFilter('pubs', column, value);
+  const select = document.getElementById('pub-filter-' + column);
+  if (select) select.value = value;
+  document.getElementById('pubs').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+</script>
+```
+
+::: {.pub-muted .small}
+Citation counts and the h-index come from NIH iCite, which only counts citations from PubMed-indexed articles, so they run lower than Google Scholar's. The Relative Citation Ratio compares a paper's citations with others in its field (1.0 is the NIH-funded average). Research areas are assigned from keywords in each paper's title and MeSH terms.
+:::
