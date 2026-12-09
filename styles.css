@@ -339,3 +339,101 @@
   border: 1px solid var(--bs-border-color);
   border-radius: 0.25rem;
 }
+
+/* CV page ---------------------------------------------------------------- */
+
+/* Name, role and contact beside the PDF download button; stacks on narrow screens */
+.cv-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-bottom: 1rem;
+}
+
+/* Outranks Quarto's #title-block-header.quarto-title-block.default .quarto-title-meta */
+body.cv-page #title-block-header.quarto-title-block .quarto-title-meta {
+  display: none;
+}
+
+.cv-identity p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.cv-identity strong {
+  font-size: 1.25rem;
+}
+
+.cv-download {
+  text-align: right;
+}
+
+.cv-download p {
+  margin: 0;
+}
+
+.cv-updated {
+  display: inline-block;
+  margin-top: 0.375rem;
+  color: var(--bs-secondary-color);
+  font-size: 0.8125rem;
+}
+
+@media (max-width: 575.98px) {
+  .cv-download {
+    text-align: left;
+  }
+}
+
+/* Entries (cv/entry.lua): title with dates right-aligned, organization below */
+.cv-entry {
+  margin: 1.25rem 0 0.5rem;
+}
+
+.cv-entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  column-gap: 1rem;
+}
+
+.cv-entry-when {
+  color: var(--bs-secondary-color);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cv-entry-org {
+  color: var(--bs-secondary-color);
+  font-style: italic;
+}
+
+.cv-entry ul,
+.cv-entry p {
+  margin-top: 0.5rem;
+}
+
+.cv-row {
+  margin: 0.375rem 0;
+}
+
+/* Year headings inside the publication list */
+#peer-reviewed-publications h3,
+#preprints h3 {
+  margin-top: 1.5rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--bs-border-color);
+  font-size: 1.1rem;
+}
+
+#selected-publications li,
+#peer-reviewed-publications ol li,
+#preprints ol li {
+  margin-bottom: 0.5rem;
+  /* Long DOIs would otherwise widen the page on phones */
+  overflow-wrap: anywhere;
+}
