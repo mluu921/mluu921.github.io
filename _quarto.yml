@@ -8,6 +8,8 @@ website:
       - blog.qmd
       - publications.qmd
       - presentations.qmd
+      - text: CV
+        href: cv/index.qmd
       - icon: github
         href: https://github.com/mluu921
       - icon: linkedin

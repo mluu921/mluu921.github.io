@@ -12,6 +12,9 @@ about:
     - icon: journal-text
       text: Publications
       href: publications.qmd
+    - icon: file-earmark-person
+      text: CV
+      href: cv/index.qmd
     - icon: linkedin
       text: LinkedIn
       href: https://www.linkedin.com/in/miluu/

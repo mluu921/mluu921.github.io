@@ -1,0 +1,202 @@
+---
+title: "Curriculum Vitae"
+# `name`, `position`, `affiliation`, `email`, `website`, `github` and `date` fill the
+# PDF title block (typst-show.typ -> cv() in typst-template.typ)
+name: "Michael Luu, MPH"
+position: "Research Biostatistician III"
+affiliation: "Cedars‑Sinai Biostatistics Shared Resource"
+email: michael.luu@cshs.org
+homepage: https://michaelluu.info # not `website`, which is Quarto's site config key
+github: mluu921
+date: today
+date-format: "MMMM D, YYYY"
+echo: false
+warning: false
+message: false
+title-block-banner: false
+page-layout: article
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    # styles.css hides the title-block date; the header shows it as "Updated"
+    body-classes: cv-page
+    # The download button below replaces Quarto's "Other Formats" links
+    format-links: false
+  typst:
+    papersize: us-letter
+    margin:
+      x: 0.75in
+      y: 0.75in
+    fontsize: 10pt
+    section-numbering: ""
+    # Keep `##` sections at level 2, which the template styles as CV section bars
+    shift-heading-level-by: 0
+    template-partials:
+      - typst-template.typ
+      - typst-show.typ
+    output-file: michael-luu-cv.pdf
+---
+
+```{r}
+# Publications come from the same data as publications.qmd (_publications/publications.csv,
+# refreshed weekly by the GitHub Action), so the CV and its PDF stay current.
+library(dplyr)
+library(stringr)
+
+pubs <- readr::read_csv(
+  "../_publications/publications.csv",
+  col_types = readr::cols(year = "i", n_authors = "i", author_position = "i", date = "D", .default = "c")
+) |>
+  arrange(desc(date), desc(pmid))
+
+# Escape characters that Markdown would read as formatting, links, citations or math
+md_escape <- function(x) str_replace_all(x, "([\\\\`*_{}\\[\\]<>#@$^~|])", "\\\\\\1")
+
+# Author list with my name in bold; long lists keep the first three, me, and the last author
+format_authors <- function(authors, position, max_shown = 20) {
+  a <- md_escape(str_split_1(authors, "; "))
+  n <- length(a)
+  a[position] <- paste0("**", a[position], "**")
+  if (n <= max_shown) return(paste(a, collapse = ", "))
+  shown <- sort(unique(c(1:3, position, n)))
+  pieces <- character()
+  for (i in seq_along(shown)) {
+    if (i > 1 && shown[i] - shown[i - 1] > 1) pieces <- c(pieces, "…")
+    pieces <- c(pieces, a[shown[i]])
+  }
+  paste(pieces, collapse = ", ")
+}
+
+end_sentence <- function(x) if_else(str_detect(x, "[.?!]$"), x, paste0(x, "."))
+
+pubs <- pubs |>
+  mutate(
+    author_text = purrr::map2_chr(authors, author_position, format_authors),
+    # Volume, issue and pages when known (papers published online ahead of print have none)
+    source = case_when(
+      !is.na(volume) & !is.na(issue) & !is.na(pages) ~ str_glue(";{volume}({issue}):{pages}"),
+      !is.na(volume) & !is.na(pages) ~ str_glue(";{volume}:{pages}"),
+      !is.na(volume) ~ str_glue(";{volume}"),
+      .default = ""
+    ),
+    doi_text = if_else(is.na(doi), "", str_glue(" [doi:{md_escape(doi)}](https://doi.org/{doi})")),
+    citation = str_glue(
+      "{author_text}. {end_sentence(md_escape(title))} *{md_escape(journal)}*. {year}{source}.{doi_text}"
+    )
+  )
+
+peer_reviewed <- filter(pubs, type != "Preprint")
+# Drop preprints that have since been published under the same title
+preprints <- filter(pubs, type == "Preprint", !str_to_lower(title) %in% str_to_lower(peer_reviewed$title))
+
+# One numbered list per year, numbered continuously from the most recent paper
+publication_list <- function(papers) {
+  papers <- mutate(papers, i = row_number())
+  out <- character()
+  for (yr in unique(papers$year)) {
+    p <- filter(papers, year == yr)
+    out <- c(out, str_glue("### {yr}"), "", paste0(p$i, ". ", p$citation), "")
+  }
+  cat(out, sep = "\n")
+}
+```
+
+::: {.content-visible when-format="html"}
+::: {.cv-header}
+::: {.cv-identity}
+**{{< meta name >}}**<br>
+{{< meta position >}}, {{< meta affiliation >}}<br>
+[michael.luu@cshs.org](mailto:michael.luu@cshs.org) · [GitHub: mluu921](https://github.com/mluu921)
+:::
+
+::: {.cv-download}
+[<i class="bi bi-file-earmark-pdf"></i> Download PDF](michael-luu-cv.pdf){.btn .btn-primary}
+
+[Updated {{< meta date >}}]{.cv-updated}
+:::
+:::
+:::
+
+## Education
+
+**M.P.H. in Biostatistics & Epidemiology** — University of Southern California, Los Angeles, CA (2015)
+
+**B.Sc. in Biological Sciences** — University of California, Irvine, CA (2009)
+
+## Professional Experience
+
+**Research Biostatistician III** — Cedars-Sinai Biostatistics Shared Resource, Los Angeles, CA (2016 – Present)
+
+- Assist and collaborate in preparation of grant proposals, protocol designs, publications, and presentations by providing statistical support for sample size determination and power analysis.
+- Analyze large cancer registries for survival outcomes from the National Cancer Database (NCDB) and the Surveillance, Epidemiology, and End Results Program (SEER‑Medicare) from the National Cancer Institute (NCI).
+
+**Research Biostatistician I** — Children's Hospital Los Angeles, Los Angeles, CA (2016)
+
+- Provided statistical support to a multidisciplinary group of faculty physicians, residents, and fellows in study design, power analysis, sample size calculation, and data analysis.
+
+**Quality Improvement Analyst** — Children's Hospital Los Angeles, Los Angeles, CA (2015 – 2016)
+
+- Collaborated with a multidisciplinary NICU quality improvement team by providing key analytic insight and developing tools that directly affect patient care, including the CHLA/USC Division of Neonatology Enteral Feeding Calculator and Hand Hygiene Dashboard.
+
+**Epidemiology & Outcomes Research Intern** — Children's Hospital Los Angeles, Los Angeles, CA (2014 – 2015)
+
+- Performed exploratory analysis on large administrative databases such as the Healthcare Cost and Utilization Project Kids Inpatient Database (HCUP‑KIDs), California's Office of Statewide Health Planning and Development, and the Pediatric Health Information System — comprising more than 100,000 observations — to explore the relationship between resource utilization and outcomes in the high-risk neonatal population.
+
+## Teaching Experience
+
+**BMS510 — Biostatistics** — Cedars‑Sinai Graduate School of Biomedical Sciences, Los Angeles, CA (2018 – 2024)
+
+- Co‑instructor in the biostatistics course for the Biomedical Sciences PhD program. Teach the introductory portion on the R programming language, data manipulation with the tidyverse, and data visualization with ggplot2.
+
+## Software Development
+
+**CHLA/USC Division of Neonatology Enteral Feeding Calculator** — <https://nicu.shinyapps.io/feedingcalc>
+
+- Web-based interactive calculator built on the R Shiny framework. Implements the enteral feeding algorithm developed by the CHLA quality improvement team of neonatologists and nurses, eliminating the need for manual calculation and providing custom parameters and report generation. Currently in clinical use at Children's Hospital Los Angeles, LAC/USC Medical Center, and Hollywood Presbyterian Medical Center.
+
+## Graduate Coursework
+
+- Health Service Delivery in the U.S.
+- Principles of Epidemiology
+- Principles of Biostatistics
+- Foundation in Health Education and Promotion
+- Environmental Health: An Epidemiological Approach
+- Epidemiology of Infectious Disease
+- Data Analysis: Analysis of Continuous Data
+- Genetics in Public Health and Preventive Medicine
+- Biological Basis of Disease
+- Data Analysis: Analysis of Categorical Data
+- Public Health Leadership and Management
+
+## Professional Activities
+
+Conferences attended:
+
+- Pediatric Academic Societies Annual Meeting — San Diego, CA (2015)
+- Pediatric Academic Societies Annual Meeting — Baltimore, MD (2016)
+- California Association of Neonatologists: Cool Topics in Neonatology — San Diego, CA (2016)
+- American Academy of Pediatrics — Washington, D.C. (2015)
+- Joint Statistical Meeting — Baltimore, MD (2017)
+- Joint Statistical Meeting — Denver, CO (2019)
+
+## Professional Membership
+
+- American Statistical Association (2018 – Present)
+
+## Peer-Reviewed Publications
+
+`r nrow(peer_reviewed)` publications, most recent first. **Bold** marks my name; author lists longer than 20 are shortened.
+
+```{r}
+#| results: asis
+publication_list(peer_reviewed)
+```
+
+```{r}
+#| results: asis
+if (nrow(preprints) > 0) {
+  cat("## Preprints\n\n")
+  publication_list(preprints)
+}
+```
