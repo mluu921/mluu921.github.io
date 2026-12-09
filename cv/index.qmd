@@ -102,6 +102,8 @@ peer_reviewed <- filter(pubs, type != "Preprint")
 preprints <- filter(pubs, type == "Preprint", !str_to_lower(title) %in% str_to_lower(peer_reviewed$title))
 
 # Summary numbers, computed like the home and publications pages
+n_journals <- n_distinct(peer_reviewed$journal)
+first_year <- min(peer_reviewed$year)
 n_citations <- format(sum(peer_reviewed$citations), big.mark = ",")
 h_index <- sum(sort(peer_reviewed$citations, decreasing = TRUE) >= seq_len(nrow(peer_reviewed)))
 
@@ -113,6 +115,16 @@ selected <- if (length(featured) > 0) {
   peer_reviewed |> arrange(desc(citations)) |> head(5)
 }
 selected_note <- if (length(featured) > 0) "Full list below." else "My most-cited papers; full list below."
+
+# Talks come from the presentations/ pages, so a new talk there appears here too
+talks <- Sys.glob("../presentations/*/index.qmd") |>
+  purrr::map(rmarkdown::yaml_front_matter) |>
+  purrr::map(\(m) tibble(title = m$title, subtitle = m$subtitle %||% "", date = as.Date(m$date))) |>
+  bind_rows() |>
+  arrange(desc(date))
+
+# Attribute values for the .entry divs in entry.lua (plain text inside double quotes)
+attr_text <- function(x) str_replace_all(x, '"', "”")
 
 # One numbered list per year, numbered continuously from the most recent paper
 publication_list <- function(papers) {
@@ -170,8 +182,12 @@ if (knitr::is_html_output()) {
 ## Professional Experience
 
 ::: {.entry title="Research Biostatistician III" org="Cedars-Sinai Biostatistics Shared Resource, Los Angeles, CA" when="Nov 2016 – Present"}
+- Statistical collaborator on `r nrow(peer_reviewed)` peer-reviewed publications since `r first_year`, across `r n_journals` journals, most often on prostate cancer, head and neck cancer, and liver disease and transplantation.
 - Assist and collaborate in preparation of grant proposals, protocol designs, publications, and presentations by providing statistical support for sample size determination and power analysis.
-- Analyze large cancer registries for survival outcomes from the National Cancer Database (NCDB) and the Surveillance, Epidemiology, and End Results Program (SEER‑Medicare) from the National Cancer Institute (NCI).
+- Analyze large cancer registries for survival outcomes, including the National Cancer Database (NCDB) and the National Cancer Institute's Surveillance, Epidemiology, and End Results Program (SEER and SEER‑Medicare), using survival analysis and propensity score methods.
+- Develop and validate clinical prediction models and risk-stratification tools, and analyze data from clinical trials.
+- Contribute statistical analysis to studies applying natural language processing and large language models to measure the quality of physician communication in prostate cancer consultations.
+- Long-term collaborations with the research groups of Zachary Zumsteg and Allen Ho (head and neck and thyroid cancer), Timothy Daskivich (prostate cancer outcomes and physician communication), and Ju Dong Yang (liver cancer and transplantation).
 :::
 
 ::: {.entry title="Research Biostatistician I" org="Children's Hospital Los Angeles, Anesthesia Critical Care Medicine, Los Angeles, CA" when="Mar 2016 – Nov 2016"}
@@ -201,48 +217,30 @@ cat(paste0("- ", selected$citation, " Cited ", selected$citations, " times."), s
 - Co‑instructor in the biostatistics course for the Biomedical Sciences PhD program. Teach the introductory portion on the R programming language, data manipulation with the tidyverse, and data visualization with ggplot2.
 :::
 
+::: {.entry title="MRM615 — Course Lecture" when="2021"}
+- Lecture on descriptive statistics: types of data, measures of location and variability, and graphical summaries.
+:::
+
+## Lectures & Presentations
+
+Slides for each talk are at [michaelluu.info/presentations](https://michaelluu.info/presentations.html).
+
+```{r}
+#| results: asis
+cat(
+  str_glue(
+    '::: {{.entry title="{attr_text(talks$title)}" org="{attr_text(talks$subtitle)}" when="{format(talks$date, "%b %Y")}"}}\n:::\n\n'
+  ),
+  sep = ""
+)
+```
+
 ## Software Development
 
 ::: {.entry title="CHLA/USC Division of Neonatology Enteral Feeding Calculator"}
 <https://nicu.shinyapps.io/feedingcalc>
 
 - Web-based interactive calculator built on the R Shiny framework. Implements the enteral feeding algorithm developed by the CHLA quality improvement team of neonatologists and nurses, eliminating the need for manual calculation and providing custom parameters and report generation. Currently in clinical use at Children's Hospital Los Angeles, LAC/USC Medical Center, and Hollywood Presbyterian Medical Center.
-:::
-
-## Graduate Coursework
-
-- Health Service Delivery in the U.S.
-- Principles of Epidemiology
-- Principles of Biostatistics
-- Foundation in Health Education and Promotion
-- Environmental Health: An Epidemiological Approach
-- Epidemiology of Infectious Disease
-- Data Analysis: Analysis of Continuous Data
-- Genetics in Public Health and Preventive Medicine
-- Biological Basis of Disease
-- Data Analysis: Analysis of Categorical Data
-- Public Health Leadership and Management
-
-## Professional Activities
-
-Conferences attended:
-
-::: {.row title="Joint Statistical Meeting, Denver, CO" when="2019"}
-:::
-
-::: {.row title="Joint Statistical Meeting, Baltimore, MD" when="2017"}
-:::
-
-::: {.row title="Pediatric Academic Societies Annual Meeting, Baltimore, MD" when="2016"}
-:::
-
-::: {.row title="California Association of Neonatologists: Cool Topics in Neonatology, San Diego, CA" when="2016"}
-:::
-
-::: {.row title="Pediatric Academic Societies Annual Meeting, San Diego, CA" when="2015"}
-:::
-
-::: {.row title="American Academy of Pediatrics, Washington, D.C." when="2015"}
 :::
 
 ## Professional Membership
