@@ -1,13 +1,16 @@
 ---
 title: "Curriculum Vitae"
-# `name`, `position`, `affiliation`, `email`, `website`, `github` and `date` fill the
-# PDF title block (typst-show.typ -> cv() in typst-template.typ)
+# `name` through `scholar` and `date` fill the PDF title block (typst-show.typ ->
+# cv() in typst-template.typ); the R chunk below builds the HTML header from them too
 name: "Michael Luu, MPH"
 position: "Research Biostatistician III"
-affiliation: "Cedars‑Sinai Biostatistics Shared Resource"
+affiliation: "Cedars-Sinai Biostatistics Shared Resource"
 email: michael.luu@cshs.org
 homepage: https://michaelluu.info # not `website`, which is Quarto's site config key
 github: mluu921
+linkedin: miluu
+# orcid: 0000-0000-0000-0000                                # ORCID iD, shown when set
+# scholar: https://scholar.google.com/citations?user=XXXX  # Google Scholar profile URL
 date: today
 date-format: "MMMM D, YYYY"
 echo: false
@@ -15,14 +18,17 @@ warning: false
 message: false
 title-block-banner: false
 page-layout: article
+# `.entry` / `.row` divs: titles with right-aligned dates (see entry.lua)
+filters:
+  - entry.lua
 format:
   html:
     toc: true
     toc-depth: 2
-    # styles.css hides the title-block date; the header shows it as "Updated"
-    body-classes: cv-page
     # The download button below replaces Quarto's "Other Formats" links
     format-links: false
+    # styles.css hides the title-block date; the header shows it as "Updated"
+    body-classes: cv-page
   typst:
     papersize: us-letter
     margin:
@@ -44,10 +50,15 @@ format:
 library(dplyr)
 library(stringr)
 
+config <- yaml::read_yaml("../_publications/config.yml")
+
 pubs <- readr::read_csv(
   "../_publications/publications.csv",
-  col_types = readr::cols(year = "i", n_authors = "i", author_position = "i", date = "D", .default = "c")
+  col_types = readr::cols(
+    year = "i", n_authors = "i", author_position = "i", citations = "i", date = "D", .default = "c"
+  )
 ) |>
+  mutate(citations = coalesce(citations, 0L)) |>
   arrange(desc(date), desc(pmid))
 
 # Escape characters that Markdown would read as formatting, links, citations or math
@@ -90,6 +101,19 @@ peer_reviewed <- filter(pubs, type != "Preprint")
 # Drop preprints that have since been published under the same title
 preprints <- filter(pubs, type == "Preprint", !str_to_lower(title) %in% str_to_lower(peer_reviewed$title))
 
+# Summary numbers, computed like the home and publications pages
+n_citations <- format(sum(peer_reviewed$citations), big.mark = ",")
+h_index <- sum(sort(peer_reviewed$citations, decreasing = TRUE) >= seq_len(nrow(peer_reviewed)))
+
+# Selected publications: featured_pmids from config.yml, or else the five most cited
+featured <- unlist(config$featured_pmids)
+selected <- if (length(featured) > 0) {
+  filter(peer_reviewed, pmid %in% featured)
+} else {
+  peer_reviewed |> arrange(desc(citations)) |> head(5)
+}
+selected_note <- if (length(featured) > 0) "Full list below." else "My most-cited papers; full list below."
+
 # One numbered list per year, numbered continuously from the most recent paper
 publication_list <- function(papers) {
   papers <- mutate(papers, i = row_number())
@@ -102,58 +126,88 @@ publication_list <- function(papers) {
 }
 ```
 
-::: {.content-visible when-format="html"}
-::: {.cv-header}
-::: {.cv-identity}
-**{{< meta name >}}**<br>
-{{< meta position >}}, {{< meta affiliation >}}<br>
-[michael.luu@cshs.org](mailto:michael.luu@cshs.org) · [GitHub: mluu921](https://github.com/mluu921)
-:::
-
-::: {.cv-download}
-[<i class="bi bi-file-earmark-pdf"></i> Download PDF](michael-luu-cv.pdf){.btn .btn-primary}
-
-[Updated {{< meta date >}}]{.cv-updated}
-:::
-:::
-:::
+```{r}
+#| results: asis
+# Web page header: name, role and contact links from the front matter, beside the PDF
+# button. The PDF builds its own title block from the same fields (typst-template.typ).
+if (knitr::is_html_output()) {
+  meta <- rmarkdown::metadata
+  links <- c(
+    str_glue("[{meta$email}](mailto:{meta$email})"),
+    if (!is.null(meta$linkedin)) str_glue("[LinkedIn](https://www.linkedin.com/in/{meta$linkedin})"),
+    if (!is.null(meta$github)) str_glue("[GitHub](https://github.com/{meta$github})"),
+    if (!is.null(meta$orcid)) str_glue("[ORCID](https://orcid.org/{meta$orcid})"),
+    if (!is.null(meta$scholar)) str_glue("[Google Scholar]({meta$scholar})")
+  )
+  updated <- format(Sys.Date(), "%B %e, %Y") |> str_squish()
+  cat(
+    "::: {.cv-header}",
+    "::: {.cv-identity}",
+    str_glue("**{meta$name}**<br>"),
+    str_glue("{meta$position}, {meta$affiliation}<br>"),
+    paste(links, collapse = " · "),
+    ":::",
+    "",
+    "::: {.cv-download}",
+    "[<i class=\"bi bi-file-earmark-pdf\"></i> Download PDF](michael-luu-cv.pdf){.btn .btn-primary}",
+    "",
+    str_glue("[Updated {updated}]{{.cv-updated}}"),
+    ":::",
+    ":::",
+    sep = "\n"
+  )
+}
+```
 
 ## Education
 
-**M.P.H. in Biostatistics & Epidemiology** — University of Southern California, Los Angeles, CA (2015)
+::: {.entry title="MPH in Biostatistics & Epidemiology" org="University of Southern California, Keck School of Medicine, Los Angeles, CA" when="2015"}
+:::
 
-**B.Sc. in Biological Sciences** — University of California, Irvine, CA (2009)
+::: {.entry title="BSc in Biological Sciences" org="University of California, Irvine, CA" when="2009"}
+:::
 
 ## Professional Experience
 
-**Research Biostatistician III** — Cedars-Sinai Biostatistics Shared Resource, Los Angeles, CA (2016 – Present)
-
+::: {.entry title="Research Biostatistician III" org="Cedars-Sinai Biostatistics Shared Resource, Los Angeles, CA" when="Nov 2016 – Present"}
 - Assist and collaborate in preparation of grant proposals, protocol designs, publications, and presentations by providing statistical support for sample size determination and power analysis.
 - Analyze large cancer registries for survival outcomes from the National Cancer Database (NCDB) and the Surveillance, Epidemiology, and End Results Program (SEER‑Medicare) from the National Cancer Institute (NCI).
+:::
 
-**Research Biostatistician I** — Children's Hospital Los Angeles, Los Angeles, CA (2016)
-
+::: {.entry title="Research Biostatistician I" org="Children's Hospital Los Angeles, Anesthesia Critical Care Medicine, Los Angeles, CA" when="Mar 2016 – Nov 2016"}
 - Provided statistical support to a multidisciplinary group of faculty physicians, residents, and fellows in study design, power analysis, sample size calculation, and data analysis.
+:::
 
-**Quality Improvement Analyst** — Children's Hospital Los Angeles, Los Angeles, CA (2015 – 2016)
-
+::: {.entry title="Quality Improvement Analyst" org="Children's Hospital Los Angeles, Neonatology, Los Angeles, CA" when="Jul 2015 – Nov 2016"}
 - Collaborated with a multidisciplinary NICU quality improvement team by providing key analytic insight and developing tools that directly affect patient care, including the CHLA/USC Division of Neonatology Enteral Feeding Calculator and Hand Hygiene Dashboard.
+:::
 
-**Epidemiology & Outcomes Research Intern** — Children's Hospital Los Angeles, Los Angeles, CA (2014 – 2015)
-
+::: {.entry title="Epidemiology & Outcomes Research Intern" org="Children's Hospital Los Angeles, Los Angeles, CA" when="2014 – 2015"}
 - Performed exploratory analysis on large administrative databases such as the Healthcare Cost and Utilization Project Kids Inpatient Database (HCUP‑KIDs), California's Office of Statewide Health Planning and Development, and the Pediatric Health Information System — comprising more than 100,000 observations — to explore the relationship between resource utilization and outcomes in the high-risk neonatal population.
+:::
+
+## Selected Publications
+
+`r selected_note`
+
+```{r}
+#| results: asis
+cat(paste0("- ", selected$citation, " Cited ", selected$citations, " times."), sep = "\n")
+```
 
 ## Teaching Experience
 
-**BMS510 — Biostatistics** — Cedars‑Sinai Graduate School of Biomedical Sciences, Los Angeles, CA (2018 – 2024)
-
+::: {.entry title="BMS510 — Biostatistics" org="Cedars-Sinai Graduate School of Biomedical Sciences, Los Angeles, CA" when="2018 – 2024"}
 - Co‑instructor in the biostatistics course for the Biomedical Sciences PhD program. Teach the introductory portion on the R programming language, data manipulation with the tidyverse, and data visualization with ggplot2.
+:::
 
 ## Software Development
 
-**CHLA/USC Division of Neonatology Enteral Feeding Calculator** — <https://nicu.shinyapps.io/feedingcalc>
+::: {.entry title="CHLA/USC Division of Neonatology Enteral Feeding Calculator"}
+<https://nicu.shinyapps.io/feedingcalc>
 
 - Web-based interactive calculator built on the R Shiny framework. Implements the enteral feeding algorithm developed by the CHLA quality improvement team of neonatologists and nurses, eliminating the need for manual calculation and providing custom parameters and report generation. Currently in clinical use at Children's Hospital Los Angeles, LAC/USC Medical Center, and Hollywood Presbyterian Medical Center.
+:::
 
 ## Graduate Coursework
 
@@ -173,20 +227,32 @@ publication_list <- function(papers) {
 
 Conferences attended:
 
-- Pediatric Academic Societies Annual Meeting — San Diego, CA (2015)
-- Pediatric Academic Societies Annual Meeting — Baltimore, MD (2016)
-- California Association of Neonatologists: Cool Topics in Neonatology — San Diego, CA (2016)
-- American Academy of Pediatrics — Washington, D.C. (2015)
-- Joint Statistical Meeting — Baltimore, MD (2017)
-- Joint Statistical Meeting — Denver, CO (2019)
+::: {.row title="Joint Statistical Meeting, Denver, CO" when="2019"}
+:::
+
+::: {.row title="Joint Statistical Meeting, Baltimore, MD" when="2017"}
+:::
+
+::: {.row title="Pediatric Academic Societies Annual Meeting, Baltimore, MD" when="2016"}
+:::
+
+::: {.row title="California Association of Neonatologists: Cool Topics in Neonatology, San Diego, CA" when="2016"}
+:::
+
+::: {.row title="Pediatric Academic Societies Annual Meeting, San Diego, CA" when="2015"}
+:::
+
+::: {.row title="American Academy of Pediatrics, Washington, D.C." when="2015"}
+:::
 
 ## Professional Membership
 
-- American Statistical Association (2018 – Present)
+::: {.row title="American Statistical Association" when="2018 – Present"}
+:::
 
 ## Peer-Reviewed Publications
 
-`r nrow(peer_reviewed)` publications, most recent first. **Bold** marks my name; author lists longer than 20 are shortened.
+`r nrow(peer_reviewed)` publications, cited `r n_citations` times (h-index `r h_index`; citation counts from NIH iCite), most recent first. **Bold** marks my name; author lists longer than 20 are shortened.
 
 ```{r}
 #| results: asis

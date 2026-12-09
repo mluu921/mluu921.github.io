@@ -21,6 +21,15 @@ $endif$
 $if(github)$
   github: "$github$",
 $endif$
+$if(linkedin)$
+  linkedin: "$linkedin$",
+$endif$
+$if(orcid)$
+  orcid: "$orcid$",
+$endif$
+$if(scholar)$
+  scholar: "$scholar$",
+$endif$
 $if(date)$
   date: [$date$],
 $endif$

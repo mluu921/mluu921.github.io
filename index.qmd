@@ -36,7 +36,7 @@ h_index <- sum(citations >= seq_along(citations), na.rm = TRUE)
 n_high_impact <- sum(pubs$journal_impact >= config$high_impact_threshold, na.rm = TRUE)
 ```
 
-I'm a biostatistician at the Cedars-Sinai Samuel Oschin Comprehensive Cancer Center, where I've worked on cancer outcomes research since 2016. I've co-authored `r n_pubs` peer-reviewed publications, most often on prostate, head and neck, and liver cancer, using survival analysis, national registry data such as the National Cancer Database and SEER, propensity score methods and clinical prediction models.
+I'm a biostatistician in the Cedars-Sinai Biostatistics Shared Resource, where I've worked on cancer outcomes research since 2016. I've co-authored `r n_pubs` peer-reviewed publications, most often on prostate, head and neck, and liver cancer, using survival analysis, national registry data such as the National Cancer Database and SEER, propensity score methods and clinical prediction models.
 
 I work mostly in R, and I teach it too: I've given lectures on the tidyverse, ggplot2 and descriptive statistics, and an introduction to Git and GitHub. On the [blog](blog.qmd) I write about data analysis in R and Python, Quarto, and Advent of Code puzzles.
 
@@ -66,7 +66,7 @@ htmltools::div(
 
 ### Research Biostatistician III
 
-| Cedars-Sinai Samuel Oschin Comprehensive Cancer Center
+| Cedars-Sinai Biostatistics Shared Resource
 | Nov 2016 – Present
 
 ### Research Biostatistician I
