@@ -6,6 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Lectures and talks on R, data visualization, descriptive statistics and Git. Each one opens with the full slide deck.">
 
 <title>Presentations – Michael Luu, MPH</title>
 <style>
@@ -44,7 +45,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-42a9847d6c22f1e4f290d6adc7a9d61d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-2a7b2e05e6979ab0dd5a1d2eb7867a19.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -82,9 +83,9 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-date','listing-title','listing-author','listing-image','listing-description','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      valueNames: ['listing-image','listing-date','listing-title','listing-subtitle','listing-description','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
       
-      searchColumns: ["listing-date","listing-title","listing-author","listing-image","listing-description","listing-categories"],
+      searchColumns: ["listing-title","listing-author","listing-date","listing-image","listing-description","listing-categories"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -187,7 +188,7 @@ window.Quarto = {
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         
-    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(5)</span></div></div></div>
+    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(5)</span></div><div class="category" data-category="RGF0YSUyMHZpc3VhbGl6YXRpb24=">Data visualization <span class="quarto-category-count">(3)</span></div><div class="category" data-category="RGVzY3JpcHRpdmUlMjBzdGF0aXN0aWNz">Descriptive statistics <span class="quarto-category-count">(2)</span></div><div class="category" data-category="Z2dwbG90Mg==">ggplot2 <span class="quarto-category-count">(1)</span></div><div class="category" data-category="R2l0">Git <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Ug==">R <span class="quarto-category-count">(2)</span></div><div class="category" data-category="UmVwcm9kdWNpYmlsaXR5">Reproducibility <span class="quarto-category-count">(1)</span></div><div class="category" data-category="dGlkeXZlcnNl">tidyverse <span class="quarto-category-count">(1)</span></div></div></div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
@@ -196,6 +197,11 @@ window.Quarto = {
 <h1 class="title">Presentations</h1>
 </div>
 
+<div>
+  <div class="description">
+    Lectures and talks on R, data visualization, descriptive statistics and Git. Each one opens with the full slide deck.
+  </div>
+</div>
 
 
 <div class="quarto-title-meta">
@@ -214,142 +220,164 @@ window.Quarto = {
 
 
 
-<div class="quarto-listing quarto-listing-container-default" id="listing-listing">
-<div class="listing-actions-group">
-   <div class="input-group input-group-sm quarto-listing-sort">
-    <span class="input-group-text"><i class="bi bi-sort-down"></i></span>
-    <select id="listing-listing-sort" class="form-select" aria-label="Order By" onchange="window['quarto-listings']['listing-listing'].sort(this.options[this.selectedIndex].value, { order: this.options[this.selectedIndex].getAttribute('data-direction')})">
-      <option value="" disabled="" selected="" hidden="">Order By</option>
-      <option value="index" data-direction="asc">Default</option>
-      <option value="listing-title" data-direction="asc">
-        Title
-      </option>
-      <option value="listing-date-sort" data-direction="asc">
-        Date - Oldest
-      </option>
-      <option value="listing-date-sort" data-direction="desc">
-        Date - Newest
-      </option>
-      <option value="listing-author" data-direction="asc">
-        Author
-      </option>
-    </select>
-  </div>
-    <div class="input-group input-group-sm quarto-listing-filter">
-      <span class="input-group-text"><i class="bi bi-search"></i></span>
-      <input type="text" class="search form-control" placeholder="Filter">
-    </div>
+<div class="quarto-listing quarto-listing-container-grid" id="listing-listing">
+<div class="list grid quarto-listing-cols-2">
+<div class="g-col-1" data-index="0" data-categories="RGVzY3JpcHRpdmUlMjBzdGF0aXN0aWNzJTJDRGF0YSUyMHZpc3VhbGl6YXRpb24=" data-listing-date-sort="1694476800000" data-listing-file-modified-sort="1796774774682" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="26">
+<a href="./presentations/cshs-descriptive-stats-fall-lecture/index.html" class="quarto-grid-link">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="./presentations/cshs-descriptive-stats-fall-lecture/thumbnail.jpg" class="thumbnail-image card-img" style="height: 150px;" alt="Title slide of the talk">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+Descriptive Statistics: The Importance of Visualization
+</h5>
+<div class="card-subtitle listing-subtitle">
+Cedars-Sinai Biostatistics Fall Lecture, with Marie Lauzon, MS
 </div>
-<div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-listing-date-sort="1694476800000" data-listing-file-modified-sort="1796773817195" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="16">
-<div class="thumbnail"><a href="./presentations/cshs-descriptive-stats-fall-lecture/index.html" class="no-external">
+<div class="listing-categories">
 
-<div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
+<div class="listing-category" onclick="window.quartoListingCategory('RGVzY3JpcHRpdmUlMjBzdGF0aXN0aWNz'); return false;">Descriptive statistics</div>
 
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./presentations/cshs-descriptive-stats-fall-lecture/index.html" class="no-external">Descriptive Statistics: The Importance of Visualization</a>
-</h3>
-<div class="delink listing-description"><a href="./presentations/cshs-descriptive-stats-fall-lecture/index.html" class="no-external">
-Talk presented at the annual CSHS Biostatistics Fall Lecture
-</a></div>
+<div class="listing-category" onclick="window.quartoListingCategory('RGF0YSUyMHZpc3VhbGl6YXRpb24='); return false;">Data visualization</div>
+
 </div>
-<div class="metadata">
-<a href="./presentations/cshs-descriptive-stats-fall-lecture/index.html" class="no-external">
+<div class="card-text listing-description delink">
+<p>Why summary statistics alone can mislead (Anscombe’s quartet, the Datasaurus Dozen), and a tour of plots for describing data, from histograms and box plots to violin plots and heatmaps.</p>
+</div>
+<div class="card-attribution card-text-small end">
 <div class="listing-date">
 Sep 12, 2023
 </div>
-</a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="1" data-listing-date-sort="1683763200000" data-listing-file-modified-sort="1796773817195" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="14">
-<div class="thumbnail"><a href="./presentations/intro-git-github/index.html" class="no-external">
+</div></a>
+</div>
+<div class="g-col-1" data-index="1" data-categories="R2l0JTJDUmVwcm9kdWNpYmlsaXR5" data-listing-date-sort="1683763200000" data-listing-file-modified-sort="1796774774682" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="27">
+<a href="./presentations/intro-git-github/index.html" class="quarto-grid-link">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="./presentations/intro-git-github/thumbnail.jpg" class="thumbnail-image card-img" style="height: 150px;" alt="Title slide of the talk">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+A Brief Introduction to Git and GitHub
+</h5>
+<div class="card-subtitle listing-subtitle">
+BSSR Journal Club
+</div>
+<div class="listing-categories">
 
-<div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
+<div class="listing-category" onclick="window.quartoListingCategory('R2l0'); return false;">Git</div>
 
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./presentations/intro-git-github/index.html" class="no-external">A Brief Introduction to Git and Github</a>
-</h3>
-<div class="delink listing-description"><a href="./presentations/intro-git-github/index.html" class="no-external">
-Talk presented for the BSSR Journal Club
-</a></div>
+<div class="listing-category" onclick="window.quartoListingCategory('UmVwcm9kdWNpYmlsaXR5'); return false;">Reproducibility</div>
+
 </div>
-<div class="metadata">
-<a href="./presentations/intro-git-github/index.html" class="no-external">
+<div class="card-text listing-description delink">
+<p>What Git and GitHub are, and the everyday workflow for version-controlling analysis code: commits, branches, merging, and publishing and cloning repositories.</p>
+</div>
+<div class="card-attribution card-text-small end">
 <div class="listing-date">
 May 11, 2023
 </div>
-</a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="2" data-listing-date-sort="1663804800000" data-listing-file-modified-sort="1796773817195" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="13">
-<div class="thumbnail"><a href="./presentations/bms510-descriptive-stats-ggplot2/index.html" class="no-external">
+</div></a>
+</div>
+<div class="g-col-1" data-index="2" data-categories="UiUyQ2dncGxvdDIlMkNEYXRhJTIwdmlzdWFsaXphdGlvbg==" data-listing-date-sort="1663804800000" data-listing-file-modified-sort="1796774774682" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="29">
+<a href="./presentations/bms510-descriptive-stats-ggplot2/index.html" class="quarto-grid-link">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="./presentations/bms510-descriptive-stats-ggplot2/thumbnail.jpg" class="thumbnail-image card-img" style="height: 150px;" alt="Title slide of the talk">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+Descriptive Statistics in R: Introduction to Plotting with ggplot2
+</h5>
+<div class="card-subtitle listing-subtitle">
+BMS510 course lecture, with Marcio Diniz, PhD
+</div>
+<div class="listing-categories">
 
-<div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
 
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./presentations/bms510-descriptive-stats-ggplot2/index.html" class="no-external">Descriptive Statistics in R: Introduction to plotting in the tidyverse: ggplot2</a>
-</h3>
-<div class="delink listing-description"><a href="./presentations/bms510-descriptive-stats-ggplot2/index.html" class="no-external">
-Talk presented for the BMS510 course
-</a></div>
+<div class="listing-category" onclick="window.quartoListingCategory('Z2dwbG90Mg=='); return false;">ggplot2</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('RGF0YSUyMHZpc3VhbGl6YXRpb24='); return false;">Data visualization</div>
+
 </div>
-<div class="metadata">
-<a href="./presentations/bms510-descriptive-stats-ggplot2/index.html" class="no-external">
+<div class="card-text listing-description delink">
+<p>The plots used to describe data (dot plots, histograms, box plots, bar plots) and how ggplot2’s grammar of graphics builds each one, layer by layer.</p>
+</div>
+<div class="card-attribution card-text-small end">
 <div class="listing-date">
 Sep 22, 2022
 </div>
-</a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="3" data-listing-date-sort="1662508800000" data-listing-file-modified-sort="1796773817195" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="13">
-<div class="thumbnail"><a href="./presentations/bms510-data-manipulation-tidyverse/index.html" class="no-external">
+</div></a>
+</div>
+<div class="g-col-1" data-index="3" data-categories="UiUyQ3RpZHl2ZXJzZQ==" data-listing-date-sort="1662508800000" data-listing-file-modified-sort="1796774774682" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="30">
+<a href="./presentations/bms510-data-manipulation-tidyverse/index.html" class="quarto-grid-link">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="./presentations/bms510-data-manipulation-tidyverse/thumbnail.jpg" class="thumbnail-image card-img" style="height: 150px;" alt="Title slide of the talk">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+Data Manipulation: Introduction to the tidyverse with dplyr and tidyr
+</h5>
+<div class="card-subtitle listing-subtitle">
+BMS510 course lecture, with Marcio Diniz, PhD
+</div>
+<div class="listing-categories">
 
-<div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
 
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./presentations/bms510-data-manipulation-tidyverse/index.html" class="no-external">Data Manipulation: Introduction to the tidyverse: dplyr &amp; tidyr</a>
-</h3>
-<div class="delink listing-description"><a href="./presentations/bms510-data-manipulation-tidyverse/index.html" class="no-external">
-Talk presented for the BMS510 course
-</a></div>
+<div class="listing-category" onclick="window.quartoListingCategory('dGlkeXZlcnNl'); return false;">tidyverse</div>
+
 </div>
-<div class="metadata">
-<a href="./presentations/bms510-data-manipulation-tidyverse/index.html" class="no-external">
+<div class="card-text listing-description delink">
+<p>What tidy data is and how to reshape and summarize it in R: the core dplyr verbs (mutate, select, filter, summarise, arrange), pivoting with tidyr, getting help and debugging.</p>
+</div>
+<div class="card-attribution card-text-small end">
 <div class="listing-date">
 Sep 7, 2022
 </div>
-</a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="4" data-listing-date-sort="1624320000000" data-listing-file-modified-sort="1796773817195" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="13">
-<div class="thumbnail"><a href="./presentations/mrm615-descriptive-stats/index.html" class="no-external">
+</div></a>
+</div>
+<div class="g-col-1" data-index="4" data-categories="RGVzY3JpcHRpdmUlMjBzdGF0aXN0aWNzJTJDRGF0YSUyMHZpc3VhbGl6YXRpb24=" data-listing-date-sort="1624320000000" data-listing-file-modified-sort="1796774774683" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="22">
+<a href="./presentations/mrm615-descriptive-stats/index.html" class="quarto-grid-link">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="./presentations/mrm615-descriptive-stats/thumbnail.jpg" class="thumbnail-image card-img" style="height: 150px;" alt="Title slide of the talk">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+Descriptive Statistics
+</h5>
+<div class="card-subtitle listing-subtitle">
+MRM615 course lecture
+</div>
+<div class="listing-categories">
 
-<div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
+<div class="listing-category" onclick="window.quartoListingCategory('RGVzY3JpcHRpdmUlMjBzdGF0aXN0aWNz'); return false;">Descriptive statistics</div>
 
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./presentations/mrm615-descriptive-stats/index.html" class="no-external">Descriptive Statistics</a>
-</h3>
-<div class="delink listing-description"><a href="./presentations/mrm615-descriptive-stats/index.html" class="no-external">
-Talk presented for the BMS510 course
-</a></div>
+<div class="listing-category" onclick="window.quartoListingCategory('RGF0YSUyMHZpc3VhbGl6YXRpb24='); return false;">Data visualization</div>
+
 </div>
-<div class="metadata">
-<a href="./presentations/mrm615-descriptive-stats/index.html" class="no-external">
+<div class="card-text listing-description delink">
+<p>Types of data and how to summarize them: measures of location and variability, summaries of categorical data, and graphical summaries such as histograms, dot plots, box plots and violin plots.</p>
+</div>
+<div class="card-attribution card-text-small end">
 <div class="listing-date">
 Jun 22, 2021
 </div>
-</a>
 </div>
+</div>
+</div></a>
 </div>
 </div>
 <div class="listing-no-matching d-none">No matching items</div>
