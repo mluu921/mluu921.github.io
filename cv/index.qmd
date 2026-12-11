@@ -202,6 +202,20 @@ if (knitr::is_html_output()) {
 - Performed exploratory analysis on large administrative databases such as the Healthcare Cost and Utilization Project Kids Inpatient Database (HCUP‑KIDs), California's Office of Statewide Health Planning and Development, and the Pediatric Health Information System — comprising more than 100,000 observations — to explore the relationship between resource utilization and outcomes in the high-risk neonatal population.
 :::
 
+## Grants & Funding
+
+::: {.entry title="Real Time AI Feedback to Improve Risk Communication in Prostate Cancer Consultations" org="NIH/NIMHD R01MD021560 · Role: Biostatistician · PI: Timothy Daskivich · Cedars-Sinai Medical Center" when="Dec 2026 – Nov 2031"}
+- Five-year R01 clinical trial delivering real-time AI feedback to improve how clinicians communicate risk in prostate cancer consultations.
+:::
+
+::: {.entry title="Integration of Life Expectancy Estimates into Electronic Health Record Decision Support for Men with Prostate Cancer" org="NIH/NCI R01CA300038 · Role: Biostatistician · MPIs: Timothy Daskivich and John Leppert · Cedars-Sinai Medical Center" when="Jun 2026 – May 2031"}
+- Five-year R01 implementation study of automated, patient-specific life expectancy estimates (the Prostate Cancer Comorbidity Index) in EHR decision support at the national VA and four academic centers, to reduce over- and undertreatment of prostate cancer.
+:::
+
+::: {.entry title="Natural Language Processing Based Consultation Feedback to Improve Patient Decision Making and Physician Risk Communication" org="NIH/NCI R01CA290559 · Role: Biostatistician · PI: Timothy Daskivich · Cedars-Sinai Medical Center" when="Jan 2025 – Dec 2029"}
+- Cluster randomized trial testing whether NLP- and AI-generated summaries of what was said about treatment tradeoffs in prostate cancer consultations improve patient decision making and physician risk communication.
+:::
+
 ## Selected Publications
 
 `r selected_note`
@@ -262,5 +276,36 @@ publication_list(peer_reviewed)
 if (nrow(preprints) > 0) {
   cat("## Preprints\n\n")
   publication_list(preprints)
+}
+```
+
+```{r}
+#| results: asis
+# Meeting abstracts from _publications/abstracts.csv (AUA abstracts published in
+# Journal of Urology supplements, collected from Crossref). Add a row there to add one.
+abstracts <- readr::read_csv(
+  "../_publications/abstracts.csv",
+  col_types = readr::cols(year = "i", .default = "c")
+) |>
+  arrange(desc(year), code) |>
+  mutate(
+    i = row_number(),
+    author_text = str_replace(md_escape(authors), "Michael Luu", "**Michael Luu**"),
+    citation = str_glue(
+      "{author_text}. {end_sentence(md_escape(title))} {meeting}. ",
+      "*{journal}*. {year};{volume}({issue}):{code}. [doi:{md_escape(doi)}](https://doi.org/{doi})"
+    )
+  )
+
+if (nrow(abstracts) > 0) {
+  cat(
+    "## Conference Abstracts\n\n",
+    str_glue("{nrow(abstracts)} abstracts, most recent first."), "\n\n",
+    sep = ""
+  )
+  for (yr in unique(abstracts$year)) {
+    a <- filter(abstracts, year == yr)
+    cat(str_glue("### {yr}"), "", paste0(a$i, ". ", a$citation), "", sep = "\n")
+  }
 }
 ```
