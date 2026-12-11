@@ -1,11 +1,16 @@
 project:
   type: website
+  # The blog is hidden for now: its listing page and posts are not rendered.
+  # To bring it back, delete the two "!" lines below and restore blog.qmd in the navbar.
+  render:
+    - "*.qmd"
+    - "!blog.qmd"
+    - "!posts/"
 
 website:
   title: "Michael Luu, MPH"
   navbar:
     right:
-      - blog.qmd
       - publications.qmd
       - presentations.qmd
       - text: CV

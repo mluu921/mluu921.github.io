@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A personal Quarto website (blog, publications, presentations) for Michael Luu at michaelluu.info (custom domain in `CNAME`, which Quarto copies into the output). It is published to GitHub Pages from the `gh-pages` branch by GitHub Actions, following Quarto's guide (https://quarto.org/docs/publishing/github-pages.html). Rendered output (`_site/`) is not committed.
+A personal Quarto website (publications, presentations, CV; the blog is currently hidden) for Michael Luu at michaelluu.info (custom domain in `CNAME`, which Quarto copies into the output). It is published to GitHub Pages from the `gh-pages` branch by GitHub Actions, following Quarto's guide (https://quarto.org/docs/publishing/github-pages.html). Rendered output (`_site/`) is not committed.
 
 ## Commands
 
@@ -26,6 +26,7 @@ R dependencies are managed with `renv` (`.Rprofile` sources `renv/activate.R` au
 ## Architecture
 
 - `_quarto.yml` — site config: navbar, `litera` theme, and site-wide `webr` + `shinylive` filters (extensions vendored in `_extensions/`).
+- The blog is hidden for now: `_quarto.yml` leaves `blog.qmd` out of the navbar and its `project.render` list excludes `blog.qmd` and `posts/`, so neither is rendered or published. To restore it, remove those two `!` entries and add `blog.qmd` back to the navbar (and, optionally, the blog link on `index.qmd`).
 - `blog.qmd` / `presentations.qmd` — listing pages that auto-index every `posts/*/index.qmd` and `presentations/*/index.qmd`. Adding a new folder with an `index.qmd` (front matter: `title`, `date`, `categories`, optionally `image`) is all that's needed to publish a new entry.
 - `posts/_metadata.yml` — defaults for all posts: `freeze: true`, author, CC BY license, citation, banner title blocks.
 - `presentations/*` — one plain-Markdown page per talk (no R code) that embeds an externally hosted slide deck in a 16:9 `.pres-embed` iframe with an "Open slides" button. Front matter: `title`, `subtitle` (event and co-presenters), `date` (day presented), `description` (what it covers), `categories`, `image: thumbnail.jpg`. The thumbnail is a 1280×720 screenshot of the deck's title slide. `presentations/_metadata.yml` relabels the title-block date "Presented". `presentations.qmd` lists them as a two-column grid of cards.
