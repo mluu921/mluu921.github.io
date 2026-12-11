@@ -208,12 +208,28 @@ if (knitr::is_html_output()) {
 - Five-year R01 clinical trial delivering real-time AI feedback to improve how clinicians communicate risk in prostate cancer consultations.
 :::
 
+::: {.entry title="Quantitative Multiparametric PSMA PET MR to Optimize Treatment Planning for Partial Gland Ablation of Prostate Cancer" org="NIH/NCI R01CA305424 · Role: Biostatistician · MPIs: Debiao Li and Hyung Kim · Cedars-Sinai Medical Center" when="Jun 2026 – May 2031"}
+- Five-year R01 combining quantitative MRI and PSMA PET with machine learning to map prostate cancer more accurately for planning partial gland ablation.
+:::
+
 ::: {.entry title="Integration of Life Expectancy Estimates into Electronic Health Record Decision Support for Men with Prostate Cancer" org="NIH/NCI R01CA300038 · Role: Biostatistician · MPIs: Timothy Daskivich and John Leppert · Cedars-Sinai Medical Center" when="Jun 2026 – May 2031"}
 - Five-year R01 implementation study of automated, patient-specific life expectancy estimates (the Prostate Cancer Comorbidity Index) in EHR decision support at the national VA and four academic centers, to reduce over- and undertreatment of prostate cancer.
 :::
 
+::: {.entry title="Validation of a Patient-Centered, Interactive Artificial Intelligence Interface for Prostate Cancer Counseling" org="CSCC Cancer Prevention and Control Developmental Funds Award · Role: Biostatistician · PI: Timothy Daskivich · Cedars-Sinai Medical Center" when="Submitted Nov 2025"}
+- One-year internal award, renewable annually, to validate an interactive AI interface for prostate cancer counseling.
+:::
+
+::: {.entry title="Development and Validation of CHLOE (Community Health Liaison for Outreach and Education), an AI Platform to Assist with Community Outreach for Breast, Prostate, and Colorectal Cancer Screening" org="CSCC Cancer Prevention and Control Developmental Funds Award · Role: Biostatistician · PI: Timothy Daskivich · Cedars-Sinai Medical Center" when="Submitted Aug 2025"}
+- One-year internal award, renewable annually, to build and validate an AI platform supporting community outreach for cancer screening.
+:::
+
 ::: {.entry title="Natural Language Processing Based Consultation Feedback to Improve Patient Decision Making and Physician Risk Communication" org="NIH/NCI R01CA290559 · Role: Biostatistician · PI: Timothy Daskivich · Cedars-Sinai Medical Center" when="Jan 2025 – Dec 2029"}
 - Cluster randomized trial testing whether NLP- and AI-generated summaries of what was said about treatment tradeoffs in prostate cancer consultations improve patient decision making and physician risk communication.
+:::
+
+::: {.entry title="A Patient-Centered Approach to Integration of Life Expectancy into Treatment Decision Making for Patients with Genitourinary Malignancy" org="NIH/NCI K08CA230155 · Role: Biostatistician · PI: Timothy Daskivich · Cedars-Sinai Medical Center" when="Jul 2018 – Jun 2023"}
+- Mentored career development award studying how life expectancy is communicated in consultations for prostate, kidney, and bladder cancer, and building a patient-centered approach to using it in treatment decisions.
 :::
 
 ## Selected Publications
@@ -281,19 +297,25 @@ if (nrow(preprints) > 0) {
 
 ```{r}
 #| results: asis
-# Meeting abstracts from _publications/abstracts.csv (AUA abstracts published in
-# Journal of Urology supplements, collected from Crossref). Add a row there to add one.
+# Meeting abstracts from _publications/abstracts.csv (abstracts published in journal
+# supplements, collected from Crossref and OpenAlex). Add a row there to add one.
 abstracts <- readr::read_csv(
   "../_publications/abstracts.csv",
   col_types = readr::cols(year = "i", .default = "c")
 ) |>
-  arrange(desc(year), code) |>
+  arrange(desc(year), meeting, code) |>
   mutate(
     i = row_number(),
+    source = str_c(
+      year,
+      if_else(is.na(volume), "", str_c(";", volume)),
+      if_else(is.na(issue), "", str_c("(", issue, ")")),
+      if_else(is.na(code), "", str_c(":", code))
+    ),
     author_text = str_replace(md_escape(authors), "Michael Luu", "**Michael Luu**"),
     citation = str_glue(
       "{author_text}. {end_sentence(md_escape(title))} {meeting}. ",
-      "*{journal}*. {year};{volume}({issue}):{code}. [doi:{md_escape(doi)}](https://doi.org/{doi})"
+      "*{journal}*. {source}. [doi:{md_escape(doi)}](https://doi.org/{doi})"
     )
   )
 
