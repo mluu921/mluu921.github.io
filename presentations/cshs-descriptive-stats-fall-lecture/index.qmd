@@ -1,7 +1,7 @@
 ---
 title: "Descriptive Statistics: The Importance of Visualization"
 subtitle: "Cedars-Sinai Biostatistics Fall Lecture, with Marie Lauzon, MS"
-date: 2023-09-12
+date: 2026-09-01
 description: "Why summary statistics alone can mislead (Anscombe's quartet, the Datasaurus Dozen), and a tour of plots for describing data, from histograms and box plots to violin plots and heatmaps."
 image: thumbnail.jpg
 image-alt: "Title slide of the talk"
