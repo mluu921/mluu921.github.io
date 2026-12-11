@@ -126,9 +126,12 @@ talks <- Sys.glob("../presentations/*/index.qmd") |>
 # Attribute values for the .entry divs in entry.lua (plain text inside double quotes)
 attr_text <- function(x) str_replace_all(x, '"', "”")
 
-# One numbered list per year, numbered continuously from the most recent paper
+# One numbered list per year, numbered continuously from the most recent paper.
+# Sort by year before numbering: `date` is the online (e-pub) date, which can fall in an
+# earlier or later year than the issue `year` used for the headings, and Pandoc numbers each
+# list on from its first item, so a year's papers must be consecutive.
 publication_list <- function(papers) {
-  papers <- mutate(papers, i = row_number())
+  papers <- papers |> arrange(desc(year), desc(date), desc(pmid)) |> mutate(i = row_number())
   out <- character()
   for (yr in unique(papers$year)) {
     p <- filter(papers, year == yr)
