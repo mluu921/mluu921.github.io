@@ -13,6 +13,9 @@ include_pmids:
   - "29054492" # Cost analysis of a pediatric chronic pain clinic (J Pain, 2018; CHLA)
   - "35429171" # Racial and ethnic disparities in HCC immunotherapy (Hepatology, 2022)
   - "37384567" # COVID-19 disparities by income and vaccination (MMWR, 2023)
+  - "30395159" # Quantitative lymph node burden in head and neck cancer (Ann Oncol, 2018)
+  - "39131122" # Rising intrahepatic cholangiocarcinoma vs HCC incidence (Gastro Hep Adv, 2022)
+  - "40680992" # Post-operative chemoradiotherapy in head and neck cancer (Ann Oncol, 2025)
 
 # PMIDs to drop even though the query returns them (e.g. a different Michael Luu)
 exclude_pmids: []
